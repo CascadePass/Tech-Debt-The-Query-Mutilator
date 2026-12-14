@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="QueryMutilator.App.Tests/QueryMutilator.App.Tests.csproj" Id="10270d29-ea19-46ec-b734-52e5e36da909" />
+  <Project Path="QueryMutilator.App/QueryMutilator.App.csproj" Id="65ddf205-9dd3-49db-8e4f-1aa9f38ecd2d" />
+  <Project Path="QueryMutilator.Core/QueryMutilator.Core.csproj" Id="71f1c3b6-e00a-426e-86d7-70beb4943895" />
+  <Project Path="QueryMutilator.Tests/QueryMutilator.Tests.csproj" Id="007036e8-9f2c-45e0-b9d7-395a48232d71" />
+  <Project Path="Statistical.Tests/Statistical.Tests.csproj" Id="632b33be-1031-4812-928e-d3b73fca058a" />
+</Solution>

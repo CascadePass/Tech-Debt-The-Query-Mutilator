@@ -5,7 +5,12 @@ namespace QueryMutilator.Core
 {
     public class TextGenerator
     {
-        #region Constructor
+        #region Constructors
+
+        public TextGenerator(int randomSeed)
+        {
+            this.RandomProvider = new RandomProvider(randomSeed);
+        }
 
         public TextGenerator(IRandomProvider randomGenerator)
         {
@@ -38,6 +43,11 @@ namespace QueryMutilator.Core
             }
 
             return this.RandomProvider.GetBool(percentage);
+        }
+
+        public bool Maybe(GeneratedTextOptionsBase probability)
+        {
+            return this.Maybe(probability.Probability);
         }
 
         #endregion

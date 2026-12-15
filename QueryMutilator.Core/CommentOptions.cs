@@ -1,30 +1,25 @@
 ﻿namespace QueryMutilator.Core
 {
-    public class CommentOptions
+    public class CommentOptions : GeneratedTextOptionsBase
     {
         #region Constructors
 
-        public CommentOptions(int odds)
+        public CommentOptions(int odds) : base(odds)
         {
-            this.Odds = odds;
         }
 
-        public CommentOptions(int odds, CommentSyntax commentSyntax)
+        public CommentOptions(int odds, CommentSyntax commentSyntax) : base(odds)
         {
-            this.Odds = odds;
             this.CommentSyntax = commentSyntax;
         }
 
-        public CommentOptions(int odds, string commentText, CommentSyntax commentSyntax)
+        public CommentOptions(int odds, string commentText, CommentSyntax commentSyntax) : base(odds)
         {
-            this.Odds = odds;
             this.CommentText = commentText;
             this.CommentSyntax = commentSyntax;
         }
 
         #endregion
-
-        public int Odds { get; set; }
 
         public string CommentText { get; set; }
 

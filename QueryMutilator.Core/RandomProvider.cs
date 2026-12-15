@@ -16,6 +16,7 @@ namespace QueryMutilator.Core
         public RandomProvider()
         {
             this.Seed = Random.Shared.Next();
+            this.SeedType = SeedAssignmentMechanism.Implicit;
             this.random = new Random(this.Seed);
             this.AvailableCharcters = new CharacterAvailability();
         }
@@ -23,6 +24,7 @@ namespace QueryMutilator.Core
         public RandomProvider(int? seed)
         {
             this.Seed = seed ?? Random.Shared.Next();
+            this.SeedType = seed.HasValue ? SeedAssignmentMechanism.Explicit : SeedAssignmentMechanism.Implicit;
             this.random = new Random(this.Seed);
             this.AvailableCharcters =new CharacterAvailability();
         }
@@ -30,6 +32,7 @@ namespace QueryMutilator.Core
         public RandomProvider(int? seed, CharacterAvailability characterSet)
         {
             this.Seed = seed ?? Random.Shared.Next();
+            this.SeedType = seed.HasValue ? SeedAssignmentMechanism.Explicit : SeedAssignmentMechanism.Implicit;
             this.random = new Random(this.Seed);
             this.AvailableCharcters = characterSet;
         }
@@ -37,6 +40,7 @@ namespace QueryMutilator.Core
         public RandomProvider(CharacterAvailability characterSet)
         {
             this.Seed = Random.Shared.Next();
+            this.SeedType = SeedAssignmentMechanism.Implicit;
             this.random = new Random(this.Seed);
             this.AvailableCharcters = characterSet;
         }
@@ -46,6 +50,8 @@ namespace QueryMutilator.Core
         #region Properties
 
         public int Seed { get; }
+
+        public SeedAssignmentMechanism SeedType { get; }
 
         private Random Random => this.random;
 
@@ -291,5 +297,12 @@ namespace QueryMutilator.Core
         #endregion
 
         #endregion
+    }
+
+    public enum SeedAssignmentMechanism
+    {
+        Implicit,
+
+        Explicit,
     }
 }

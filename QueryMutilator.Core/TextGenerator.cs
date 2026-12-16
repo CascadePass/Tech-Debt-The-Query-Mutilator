@@ -1,9 +1,10 @@
-﻿using System;
+﻿using QueryMutilator.Core.Randomness;
+using System;
 using System.Text;
 
 namespace QueryMutilator.Core
 {
-    public class TextGenerator
+    public class TextGenerator : IRandomParticipant
     {
         #region Constructors
 
@@ -22,6 +23,8 @@ namespace QueryMutilator.Core
         #region Properties
 
         internal IRandomProvider RandomProvider { get; }
+
+        public SeedInformation Seed => this.RandomProvider.Seed;
 
         #endregion
 

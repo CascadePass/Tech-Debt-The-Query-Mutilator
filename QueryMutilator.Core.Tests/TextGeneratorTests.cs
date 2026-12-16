@@ -1,8 +1,9 @@
 ﻿using QueryMutilator.Core;
+using QueryMutilator.Core.Randomness;
 using System;
 using System.IO;
 
-namespace QueryMutilator.Test
+namespace QueryMutilator.Tests
 {
     [TestClass]
     public class TextGeneratorTests

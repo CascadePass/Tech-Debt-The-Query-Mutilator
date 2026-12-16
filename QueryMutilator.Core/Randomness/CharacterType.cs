@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace QueryMutilator.Core
+namespace QueryMutilator.Core.Randomness
 {
     [Flags]
     public enum CharacterType

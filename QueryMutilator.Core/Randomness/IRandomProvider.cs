@@ -1,13 +1,10 @@
 ﻿using System;
-using static QueryMutilator.Core.RandomProvider;
 
-namespace QueryMutilator.Core
+namespace QueryMutilator.Core.Randomness
 {
-    public interface IRandomProvider
+    public interface IRandomProvider : IRandomParticipant
     {
         ICharacterAvailability AvailableCharcters { get; set; }
-        int Seed { get; }
-        SeedAssignmentMechanism SeedType { get; }
 
         bool GetBool();
         bool GetBool(double percentage);

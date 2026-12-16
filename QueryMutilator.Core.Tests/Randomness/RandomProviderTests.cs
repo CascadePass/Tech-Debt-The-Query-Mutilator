@@ -1,7 +1,8 @@
 ﻿using QueryMutilator.Core;
+using QueryMutilator.Core.Randomness;
 using System;
 
-namespace QueryMutilator.Test
+namespace QueryMutilator.Tests.Randomness
 {
     [TestClass]
     public class RandomProviderTests

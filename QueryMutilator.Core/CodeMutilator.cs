@@ -1,8 +1,10 @@
-﻿using System;
+﻿using QueryMutilator.Core.Randomness;
+using QueryMutilator.Core.SQL;
+using System;
 
 namespace QueryMutilator.Core
 {
-    public abstract class CodeMutilator
+    public abstract class CodeMutilator : IRandomParticipant
     {
         #region Constructors
 
@@ -32,6 +34,8 @@ namespace QueryMutilator.Core
         public TextGenerator TextGenerator { get; }
 
         public ScriptingLanguage Language { get; }
+
+        public SeedInformation Seed => this.TextGenerator.Seed;
 
         public virtual string MaybeComment(CommentOptions commentDetails)
         {

@@ -1,4 +1,4 @@
-﻿namespace QueryMutilator.Core
+﻿namespace QueryMutilator.Core.Randomness
 {
     public interface ICharacterAvailability
     {

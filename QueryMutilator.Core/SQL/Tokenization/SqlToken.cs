@@ -1,0 +1,102 @@
+﻿using System;
+
+namespace QueryMutilator.Core.SQL.Tokenization
+{
+    /// <summary>
+    /// Represents a span of text identified by the <see cref="SqlTokenizer"/>.
+    /// </summary>
+    /// <remarks>
+    /// A token does not store its own copy of the text. Instead, it retains
+    /// a reference to the original SQL statement and exposes a range within
+    /// that statement.
+    ///
+    /// This allows tokenization to operate efficiently while preserving the
+    /// original source text.
+    /// </remarks>
+    public class SqlToken
+    {
+        #region Constructor
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SqlToken"/> class.
+        /// </summary>
+        /// <param name="fullText">
+        /// The original SQL text from which the token was identified.
+        /// </param>
+        /// <param name="startIndex">
+        /// The zero-based position where the token begins within the original text.
+        /// </param>
+        /// <param name="length">
+        /// The number of characters contained in the token.
+        /// </param>
+        /// <param name="type">
+        /// The lexical category assigned to the token.
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when <paramref name="fullText"/> is null.
+        /// </exception>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// Thrown when the specified span is outside the bounds of the original text.
+        /// </exception>
+        public SqlToken(string fullText, int startIndex, int length, SqlTokenType type)
+        {
+            #region Sanity Checks
+
+            ArgumentNullException.ThrowIfNull(fullText, nameof(fullText));
+
+            if(startIndex < 0 || startIndex >= fullText.Length)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(startIndex),
+                    $"startIndex must be between 0 and {fullText.Length - 1}.");
+            }
+
+            if (length < 0 || length > fullText.Length)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(length),
+                    $"length must be between 0 and {fullText.Length - 1}.");
+            }
+
+            #endregion
+
+            this.FullText = fullText;
+            this.StartIndex = startIndex;
+            this.Length = length;
+            this.Type = type;
+        }
+
+        #endregion
+
+        /// <summary>
+        /// Gets the original SQL text from which this token was extracted.
+        /// </summary>
+        public string FullText { get; }
+
+        /// <summary>
+        /// Gets the zero-based starting position of the token within
+        /// <see cref="FullText"/>.
+        /// </summary>
+        public int StartIndex { get; }
+
+        /// <summary>
+        /// Gets the number of characters contained in the token.
+        /// </summary>
+        public int Length { get; }
+
+        /// <summary>
+        /// Gets the textual content represented by this token.
+        /// </summary>
+        /// <remarks>
+        /// The value is calculated from <see cref="FullText"/>,
+        /// <see cref="StartIndex"/>, and <see cref="Length"/>.
+        /// No additional copy of the token text is stored.
+        /// </remarks>
+        public string Text => this.FullText.Substring(this.StartIndex, this.Length);
+
+        /// <summary>
+        /// Gets the lexical type assigned to the token.
+        /// </summary>
+        public SqlTokenType Type { get; }
+    }
+}

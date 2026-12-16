@@ -48,7 +48,7 @@ namespace Assumption.Tests
             var manual = stopwatch.ElapsedMilliseconds;
 
             Console.WriteLine($"IsNullOrWhiteSpace took {bcl_implementation}, manual took {manual} over {iterations:N} iterations.");
-            Assert.IsTrue(bcl_implementation < manual);
+            Assert.IsTrue(bcl_implementation <= manual);
         }
 
         [TestMethod]

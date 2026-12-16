@@ -1,7 +1,8 @@
-﻿using System;
+﻿using QueryMutilator.Core.Randomness;
+using System;
 using System.Text;
 
-namespace QueryMutilator.Core
+namespace QueryMutilator.Core.SQL
 {
     public class TSqlTextGenerator : TextGenerator
     {

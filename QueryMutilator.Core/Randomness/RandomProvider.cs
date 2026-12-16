@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Text;
 
-namespace QueryMutilator.Core
+namespace QueryMutilator.Core.Randomness
 {
-    public class RandomProvider : IRandomProvider
+    public class RandomProvider : IRandomProvider, IRandomParticipant
     {
         #region Private fields
 
@@ -15,33 +15,29 @@ namespace QueryMutilator.Core
 
         public RandomProvider()
         {
-            this.Seed = Random.Shared.Next();
-            this.SeedType = SeedAssignmentMechanism.Implicit;
-            this.random = new Random(this.Seed);
+            this.Seed = SeedInformation.Create();
+            this.random = new Random(this.Seed.Value);
             this.AvailableCharcters = new CharacterAvailability();
         }
 
         public RandomProvider(int? seed)
         {
-            this.Seed = seed ?? Random.Shared.Next();
-            this.SeedType = seed.HasValue ? SeedAssignmentMechanism.Explicit : SeedAssignmentMechanism.Implicit;
-            this.random = new Random(this.Seed);
+            this.Seed = SeedInformation.Create(seed);
+            this.random = new Random(this.Seed.Value);
             this.AvailableCharcters =new CharacterAvailability();
         }
 
         public RandomProvider(int? seed, CharacterAvailability characterSet)
         {
-            this.Seed = seed ?? Random.Shared.Next();
-            this.SeedType = seed.HasValue ? SeedAssignmentMechanism.Explicit : SeedAssignmentMechanism.Implicit;
-            this.random = new Random(this.Seed);
+            this.Seed = SeedInformation.Create(seed);
+            this.random = new Random(this.Seed.Value);
             this.AvailableCharcters = characterSet;
         }
 
         public RandomProvider(CharacterAvailability characterSet)
         {
-            this.Seed = Random.Shared.Next();
-            this.SeedType = SeedAssignmentMechanism.Implicit;
-            this.random = new Random(this.Seed);
+            this.Seed = SeedInformation.Create();
+            this.random = new Random(this.Seed.Value);
             this.AvailableCharcters = characterSet;
         }
 
@@ -49,9 +45,7 @@ namespace QueryMutilator.Core
 
         #region Properties
 
-        public int Seed { get; }
-
-        public SeedAssignmentMechanism SeedType { get; }
+        public SeedInformation Seed { get; }
 
         private Random Random => this.random;
 
@@ -297,12 +291,5 @@ namespace QueryMutilator.Core
         #endregion
 
         #endregion
-    }
-
-    public enum SeedAssignmentMechanism
-    {
-        Implicit,
-
-        Explicit,
     }
 }

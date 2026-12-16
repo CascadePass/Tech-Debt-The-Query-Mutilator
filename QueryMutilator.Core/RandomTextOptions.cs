@@ -1,4 +1,6 @@
-﻿namespace QueryMutilator.Core
+﻿using QueryMutilator.Core.Randomness;
+
+namespace QueryMutilator.Core
 {
     public class RandomTextOptions
     {

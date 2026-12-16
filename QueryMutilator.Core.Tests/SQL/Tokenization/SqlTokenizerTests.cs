@@ -1,8 +1,8 @@
-﻿using QueryMutilator.Core.Parser;
+﻿using QueryMutilator.Core.SQL.Tokenization;
 using System;
 using System.Collections.Generic;
 
-namespace QueryMutilator.Tests
+namespace QueryMutilator.Core.Tests.SQL.Tokenization
 {
     [TestClass]
     public class SqlTokenizerTests
@@ -10,7 +10,7 @@ namespace QueryMutilator.Tests
         #region Sanity Check Tests
 
         [TestMethod]
-        public void Parse_EmptyString_ReturnsEmptyList()
+        public void Tokenize_EmptyString_ReturnsEmptyList()
         {
             var parser = new SqlTokenizer();
 
@@ -21,19 +21,30 @@ namespace QueryMutilator.Tests
         }
 
         [TestMethod]
-        public void Parse_NullString_ThrowsArgumentNullException()
+        public void Tokenize_NullString_ThrowsArgumentNullException()
         {
             var parser = new SqlTokenizer();
             Assert.Throws<ArgumentNullException>(() => parser.Tokenize(null));
         }
 
+        [TestMethod]
+        public void Tokenize_PreservesSourceString()
+        {
+            string input = "Select * From sys.objects;";
+
+            var parser = new SqlTokenizer();
+            var tokens = parser.Tokenize(input);
+
+            Assert.IsNotNull(tokens);
+            Assert.IsGreaterThanOrEqualTo(1, tokens.Count);
+            Assert.AreEqual(input, tokens[0].FullText);
+        }
+
         #endregion
 
         [TestMethod]
-        public void Parse_WhitespaceOnly_ReturnsWhitespaceToken()
+        public void Tokenize_WhitespaceOnly_ReturnsWhitespaceToken()
         {
-            // Is this really the desired behavior or should I call string.split before tokenizing?
-
             var parser = new SqlTokenizer();
             var tokens = parser.Tokenize("   ");
 
@@ -44,7 +55,7 @@ namespace QueryMutilator.Tests
         }
 
         [TestMethod]
-        public void Parse_StringLiteral_ReturnsStringLiteralToken()
+        public void Tokenize_StringLiteral_ReturnsStringLiteralToken()
         {
             var parser = new SqlTokenizer();
             var tokens = parser.Tokenize("'hello world'");
@@ -53,6 +64,38 @@ namespace QueryMutilator.Tests
             Assert.HasCount(1, tokens);
             Assert.AreEqual(SqlTokenType.StringLiteral, tokens[0].Type);
             Assert.AreEqual("'hello world'", tokens[0].Text);
+        }
+
+        [TestMethod]
+        public void Tokenize_StringLiteralWithEscapedChar_ReturnsStringLiteralToken()
+        {
+            var parser = new SqlTokenizer();
+            var tokens = parser.Tokenize("'Fred''s Lake'");
+
+            Assert.IsNotNull(tokens);
+            Assert.HasCount(2, tokens);
+            Assert.AreEqual(SqlTokenType.StringLiteral, tokens[0].Type);
+            Assert.AreEqual("'Fred''s Lake'", tokens[0].Text);
+        }
+
+        [TestMethod]
+        public void Tokenize_BracketedIdentifier_ReturnsIdentifierToken()
+        {
+            var parser = new SqlTokenizer();
+
+            var tokens = parser.Tokenize("SELECT [Order Details]");
+
+            Assert.Contains(t => t.Type == SqlTokenType.Identifier, tokens);
+        }
+
+        [TestMethod]
+        public void Tokenize_QuotedIdentifier_ReturnsIdentifierToken()
+        {
+            var parser = new SqlTokenizer();
+
+            var tokens = parser.Tokenize("SELECT \"Order Details\"");
+
+            Assert.Contains(t => t.Type == SqlTokenType.Identifier, tokens);
         }
 
         [TestMethod]
@@ -91,16 +134,6 @@ namespace QueryMutilator.Tests
             // 7: Some_Table
 
             Assert.HasCount(7, tokens);
-        }
-
-        [TestMethod]
-        public void Parse_BracketedIdentifier_ReturnsIdentifierToken()
-        {
-            var parser = new SqlTokenizer();
-
-            var tokens = parser.Tokenize("SELECT [Order Details]");
-
-            Assert.Contains(t => t.Type == SqlTokenType.Identifier, tokens);
         }
     }
 }

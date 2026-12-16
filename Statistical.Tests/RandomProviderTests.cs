@@ -1,4 +1,4 @@
-﻿using QueryMutilator.Core;
+﻿using QueryMutilator.Core.Randomness;
 using System;
 
 namespace Statistical.Tests

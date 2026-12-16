@@ -1,7 +1,7 @@
-﻿using System;
-using System.Text;
+﻿using QueryMutilator.Core.Randomness;
+using System;
 
-namespace QueryMutilator.Core
+namespace QueryMutilator.Core.SQL
 {
     public class TSqlMutilator : CodeMutilator
     {

@@ -1,7 +1,8 @@
 ﻿using QueryMutilator.Core;
+using QueryMutilator.Core.SQL;
 using System;
 
-namespace QueryMutilator.Test
+namespace QueryMutilator.Tests
 {
     [TestClass]
     public class TSqlMutilatorTests

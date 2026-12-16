@@ -1,29 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 
-namespace QueryMutilator.Core.Parser
+namespace QueryMutilator.Core.SQL.Tokenization
 {
-    public enum SqlLexicalState
-    {
-        Normal,
-     
-        StringLiteral,
-        
-        Identifier,
-    }
-
-    public enum SqlTokenType
-    {
-        Text,
-
-        StringLiteral,
-
-        Identifier,
-
-        Whitespace,
-    }
-
     public class SqlTokenizer
     {
         public List<SqlToken> Tokenize(string sql)
@@ -32,36 +11,51 @@ namespace QueryMutilator.Core.Parser
 
             ArgumentNullException.ThrowIfNull(sql, nameof(sql));
 
+            #endregion
+
+            List<SqlToken> tokens = [];
+
+            #region Optimizations
+
+            // See Assumption.Tests -> StringAssumptionTests.cs
+            // BCL methods (string.IsNullOrEmpty, IsNullOrWhiteSpace)
+            // are faster than searching manually.  So, this method
+            // uses them to short-circuit the loop when possible.
+
             if (string.IsNullOrEmpty(sql))
             {
                 // Already tested for null, so it must be empty, and
                 // most callers will expect an empty list from an empty
                 // string.
 
-                return [];
+                return tokens;
             }
 
-            // At this point it's still possible the SQL is entirely
-            // whitespace, callers will get a single whitespace token.
+            // At this point the SQL is entirely whitespace, callers
+            // will get a single whitespace token.
 
-            // See Assumption.Tests -> StringAssumptionTests.cs
-            // Calling IsNullOrWhiteSpace is much slower than testing
-            // char by char.  This seems like a good place to optimize
-            // by returning a list with a single item if the BCL says
-            // it's white space, but it's actually faster to loop.
+            if (string.IsNullOrWhiteSpace(sql))
+            {
+                tokens.Add(new(sql, 0, sql.Length, SqlTokenType.Whitespace));
+                return tokens;
+            }
 
             #endregion
 
-            List<SqlToken> tokens = [];
 
             SqlLexicalState state = SqlLexicalState.Normal;
 
             int positionWithinScript = 0;
             int positionWithinToken = 0;
+            int currentTokenBeginPosition = 0;
             string openTokenChar = null;
 
-            foreach (char c in sql)
+            for(int i = 0; i < sql.Length; i++)
             {
+                char c = sql[i];
+                char next = i < sql.Length - 1 ? sql[i + 1] : (char)0;
+                char prev = i > 0 ? sql[i - 1] : (char)0;
+
                 switch (state)
                 {
                     case SqlLexicalState.Normal:
@@ -73,6 +67,7 @@ namespace QueryMutilator.Core.Parser
                         {
                             state = SqlLexicalState.Identifier;
                             positionWithinToken = 0;
+                            currentTokenBeginPosition = i;
                             openTokenChar = c.ToString();
                         }
 
@@ -90,6 +85,7 @@ namespace QueryMutilator.Core.Parser
                                 type: SqlTokenType.StringLiteral);
 
                             tokens.Add(token);
+                            currentTokenBeginPosition = i;
                         }
 
                         break;
@@ -109,6 +105,7 @@ namespace QueryMutilator.Core.Parser
                                 type: SqlTokenType.Identifier);
 
                             tokens.Add(token);
+                            currentTokenBeginPosition = i;
                         }
 
                         break;
@@ -116,6 +113,14 @@ namespace QueryMutilator.Core.Parser
 
                 positionWithinScript += 1;
                 positionWithinToken += 1;
+            }
+
+            if (currentTokenBeginPosition < sql.Length)
+            {
+                string text = sql.Substring(currentTokenBeginPosition, sql.Length - currentTokenBeginPosition);
+                SqlTokenType type = string.IsNullOrWhiteSpace(text) ? SqlTokenType.Whitespace : SqlTokenType.Text;
+                SqlToken finalToken = new(sql, currentTokenBeginPosition, sql.Length - currentTokenBeginPosition, type);
+                tokens.Add(finalToken);
             }
 
             return tokens;
@@ -134,39 +139,10 @@ namespace QueryMutilator.Core.Parser
 
             return false;
         }
-    }
 
-    public class SqlToken
-    {
-        public SqlToken(string fullText, int startIndex, int length, SqlTokenType type)
+        internal static bool IsTokenBoundary(char c, SqlLexicalState state)
         {
-            #region Sanity Checks
-
-            ArgumentNullException.ThrowIfNullOrWhiteSpace(fullText, nameof(fullText));
-
-            if(startIndex < 0 || startIndex >= fullText.Length)
-            {
-                throw new ArgumentOutOfRangeException(
-                    nameof(startIndex),
-                    $"startIndex must be between 0 and {fullText.Length - 1}.");
-            }
-
-            #endregion
-
-            this.FullText = fullText;
-            this.StartIndex = startIndex;
-            this.Length = length;
-            this.Type = type;
+            throw new NotImplementedException();
         }
-
-        public string FullText { get; }
-
-        public int StartIndex { get; }
-
-        public int Length { get; }
-
-        public string Text => this.FullText.Substring(this.StartIndex, this.Length);
-
-        public SqlTokenType Type { get; }
     }
 }

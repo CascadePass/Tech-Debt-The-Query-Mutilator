@@ -7,5 +7,7 @@
         StringLiteral,
         
         Identifier,
+
+        Comment,
     }
 }

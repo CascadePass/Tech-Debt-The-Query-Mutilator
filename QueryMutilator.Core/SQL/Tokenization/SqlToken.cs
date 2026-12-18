@@ -58,6 +58,13 @@ namespace QueryMutilator.Core.SQL.Tokenization
                     $"length must be between 0 and {fullText.Length - 1}.");
             }
 
+            if (startIndex + length > fullText.Length)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(length),
+                    $"startIndex + length must refer to a location within the string.");
+            }
+
             #endregion
 
             this.FullText = fullText;
@@ -67,6 +74,8 @@ namespace QueryMutilator.Core.SQL.Tokenization
         }
 
         #endregion
+
+        #region Public Properties
 
         /// <summary>
         /// Gets the original SQL text from which this token was extracted.
@@ -98,5 +107,16 @@ namespace QueryMutilator.Core.SQL.Tokenization
         /// Gets the lexical type assigned to the token.
         /// </summary>
         public SqlTokenType Type { get; }
+
+        #endregion
+
+        /// <summary>
+        /// Gets a string containing <see cref="Text"/> along with its
+        /// bounds in <see cref="FullText"/>.
+        /// </summary>
+        public override string ToString()
+        {
+            return $"{this.Text} ({this.StartIndex:N0}; {this.Length:N0}";
+        }
     }
 }

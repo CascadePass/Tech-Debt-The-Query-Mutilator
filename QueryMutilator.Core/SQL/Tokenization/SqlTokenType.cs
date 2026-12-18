@@ -2,11 +2,15 @@
 {
     public enum SqlTokenType
     {
+        None,
+
         Text,
 
         StringLiteral,
 
         Identifier,
+
+        Comment,
 
         Whitespace,
     }

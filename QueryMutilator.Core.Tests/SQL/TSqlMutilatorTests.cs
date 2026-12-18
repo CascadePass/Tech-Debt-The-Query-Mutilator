@@ -2,7 +2,7 @@
 using QueryMutilator.Core.SQL;
 using System;
 
-namespace QueryMutilator.Tests
+namespace QueryMutilator.Core.Tests.SQL
 {
     [TestClass]
     public class TSqlMutilatorTests

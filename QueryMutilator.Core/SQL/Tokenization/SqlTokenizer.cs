@@ -7,142 +7,163 @@ namespace QueryMutilator.Core.SQL.Tokenization
     {
         public List<SqlToken> Tokenize(string sql)
         {
-            #region Sanity Checks
-
-            ArgumentNullException.ThrowIfNull(sql, nameof(sql));
-
-            #endregion
+            ArgumentNullException.ThrowIfNull(sql);
 
             List<SqlToken> tokens = [];
 
-            #region Optimizations
+            int i = 0;
 
-            // See Assumption.Tests -> StringAssumptionTests.cs
-            // BCL methods (string.IsNullOrEmpty, IsNullOrWhiteSpace)
-            // are faster than searching manually.  So, this method
-            // uses them to short-circuit the loop when possible.
-
-            if (string.IsNullOrEmpty(sql))
+            while (i < sql.Length)
             {
-                // Already tested for null, so it must be empty, and
-                // most callers will expect an empty list from an empty
-                // string.
-
-                return tokens;
-            }
-
-            // At this point the SQL is entirely whitespace, callers
-            // will get a single whitespace token.
-
-            if (string.IsNullOrWhiteSpace(sql))
-            {
-                tokens.Add(new(sql, 0, sql.Length, SqlTokenType.Whitespace));
-                return tokens;
-            }
-
-            #endregion
-
-
-            SqlLexicalState state = SqlLexicalState.Normal;
-
-            int positionWithinScript = 0;
-            int positionWithinToken = 0;
-            int currentTokenBeginPosition = 0;
-            string openTokenChar = null;
-
-            for(int i = 0; i < sql.Length; i++)
-            {
+                int start = i;
                 char c = sql[i];
-                char next = i < sql.Length - 1 ? sql[i + 1] : (char)0;
-                char prev = i > 0 ? sql[i - 1] : (char)0;
 
-                switch (state)
+                // Look ahead without reading beyond the input.
+                char next = i + 1 < sql.Length ? sql[i + 1] : '\0';
+
+                SqlTokenType tokenType;
+
+                if (char.IsWhiteSpace(c))
                 {
-                    case SqlLexicalState.Normal:
-                        if (c == '\'')
+                    tokenType = SqlTokenType.Whitespace;
+
+                    while (i < sql.Length && char.IsWhiteSpace(sql[i]))
+                    {
+                        i++;
+                    }
+                }
+                else if (c == '-' && next == '-')
+                {
+                    // Single-line comment
+                    tokenType = SqlTokenType.Comment;
+
+                    i += 2;
+
+                    while (i < sql.Length &&
+                           sql[i] != '\r' &&
+                           sql[i] != '\n')
+                    {
+                        i++;
+                    }
+                }
+                else if (c == '/' && next == '*')
+                {
+                    // Block comment, including nested comments.
+                    tokenType = SqlTokenType.Comment;
+
+                    i += 2;
+
+                    int depth = 1;
+
+                    while (i < sql.Length && depth > 0)
+                    {
+                        if (i + 1 < sql.Length &&
+                            sql[i] == '/' &&
+                            sql[i + 1] == '*')
                         {
-                            state = SqlLexicalState.StringLiteral;
+                            depth++;
+                            i += 2;
                         }
-                        else if (c == '"' || c == '[')
+                        else if (i + 1 < sql.Length &&
+                                 sql[i] == '*' &&
+                                 sql[i + 1] == '/')
                         {
-                            state = SqlLexicalState.Identifier;
-                            positionWithinToken = 0;
-                            currentTokenBeginPosition = i;
-                            openTokenChar = c.ToString();
+                            depth--;
+                            i += 2;
                         }
-
-                        break;
- 
-                    case SqlLexicalState.StringLiteral:
-                        if (c == '\'')
+                        else
                         {
-                            state = SqlLexicalState.Normal;
-
-                            SqlToken token = new SqlToken(
-                                fullText: sql,
-                                startIndex: positionWithinScript - positionWithinToken,
-                                length: positionWithinToken + 1,
-                                type: SqlTokenType.StringLiteral);
-
-                            tokens.Add(token);
-                            currentTokenBeginPosition = i;
+                            i++;
                         }
+                    }
+                }
+                else if (c == '\'')
+                {
+                    tokenType = SqlTokenType.StringLiteral;
+                    i++;
 
-                        break;
-                    
-                    case SqlLexicalState.Identifier:
-                        bool isValidClosingChar = SqlTokenizer.IsValidClosingChar(openTokenChar, c);
-
-                        if (isValidClosingChar)
+                    while (i < sql.Length)
+                    {
+                        if (sql[i] == '\'')
                         {
-                            state = SqlLexicalState.Normal;
-                            openTokenChar = null;
+                            if (i + 1 < sql.Length &&
+                                sql[i + 1] == '\'')
+                            {
+                                i += 2;
+                                continue;
+                            }
 
-                            SqlToken token = new SqlToken(
-                                fullText: sql,
-                                startIndex: positionWithinScript - positionWithinToken,
-                                length: positionWithinToken + 1,
-                                type: SqlTokenType.Identifier);
-
-                            tokens.Add(token);
-                            currentTokenBeginPosition = i;
+                            i++;
+                            break;
                         }
 
-                        break;
+                        i++;
+                    }
+                }
+                else if (c == '[' || c == '"')
+                {
+                    tokenType = SqlTokenType.Identifier;
+
+                    char closingChar = c == '[' ? ']' : '"';
+
+                    i++;
+
+                    while (i < sql.Length)
+                    {
+                        if (sql[i] == closingChar)
+                        {
+                            if (i + 1 < sql.Length &&
+                                sql[i + 1] == closingChar)
+                            {
+                                i += 2;
+                                continue;
+                            }
+
+                            i++;
+                            break;
+                        }
+
+                        i++;
+                    }
+                }
+                else
+                {
+                    tokenType = SqlTokenType.Text;
+
+                    while (i < sql.Length)
+                    {
+                        char current = sql[i];
+                        char following = i + 1 < sql.Length
+                            ? sql[i + 1]
+                            : '\0';
+
+                        if (char.IsWhiteSpace(current) ||
+                            current == '\'' ||
+                            current == '[' ||
+                            current == '"' ||
+                            (current == '-' && following == '-') ||
+                            (current == '/' && following == '*'))
+                        {
+                            break;
+                        }
+
+                        i++;
+                    }
                 }
 
-                positionWithinScript += 1;
-                positionWithinToken += 1;
-            }
-
-            if (currentTokenBeginPosition < sql.Length)
-            {
-                string text = sql.Substring(currentTokenBeginPosition, sql.Length - currentTokenBeginPosition);
-                SqlTokenType type = string.IsNullOrWhiteSpace(text) ? SqlTokenType.Whitespace : SqlTokenType.Text;
-                SqlToken finalToken = new(sql, currentTokenBeginPosition, sql.Length - currentTokenBeginPosition, type);
-                tokens.Add(finalToken);
+                tokens.Add(new SqlToken(
+                    sql,
+                    start,
+                    i - start,
+                    tokenType));
             }
 
             return tokens;
         }
 
-        internal static bool IsValidClosingChar(string openingChar, char potentialClosingChar)
+        internal static void AddToken(List<SqlToken> tokens, string sql, int beginPosition, int length, SqlTokenType tokenType)
         {
-            if (openingChar == "\"")
-            {
-                return potentialClosingChar == '"';
-            }
-            else if (openingChar == "[")
-            {
-                return potentialClosingChar == ']';
-            }
-
-            return false;
-        }
-
-        internal static bool IsTokenBoundary(char c, SqlLexicalState state)
-        {
-            throw new NotImplementedException();
+            tokens.Add(new(sql, beginPosition, length, tokenType));
         }
     }
 }

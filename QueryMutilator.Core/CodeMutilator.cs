@@ -11,17 +11,17 @@ namespace QueryMutilator.Core
         public CodeMutilator(ScriptingLanguage language)
         {
             // This constructor should be avoided when deterministic generation is required.
-            this.TextGenerator = new TextGenerator(new RandomProvider());
+            this.TextGenerator = new SyntheticTextGenerator(new RandomProvider());
             this.Language = language;
         }
 
         public CodeMutilator(int? seed, ScriptingLanguage language)
         {
-            this.TextGenerator = new TextGenerator(new RandomProvider(seed));
+            this.TextGenerator = new SyntheticTextGenerator(new RandomProvider(seed));
             this.Language = language;
         }
 
-        public CodeMutilator(TextGenerator textGenerator, ScriptingLanguage language)
+        public CodeMutilator(SyntheticTextGenerator textGenerator, ScriptingLanguage language)
         {
             ArgumentNullException.ThrowIfNull(textGenerator);
 
@@ -31,7 +31,7 @@ namespace QueryMutilator.Core
 
         #endregion
 
-        public TextGenerator TextGenerator { get; }
+        public SyntheticTextGenerator TextGenerator { get; }
 
         public ScriptingLanguage Language { get; }
 

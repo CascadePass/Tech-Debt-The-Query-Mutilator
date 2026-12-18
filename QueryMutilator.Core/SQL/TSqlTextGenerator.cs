@@ -4,7 +4,7 @@ using System.Text;
 
 namespace QueryMutilator.Core.SQL
 {
-    public class TSqlTextGenerator : TextGenerator
+    public class TSqlTextGenerator : SyntheticTextGenerator
     {
         public TSqlTextGenerator(IRandomProvider randomProvider) : base(randomProvider)
         {

@@ -4,16 +4,21 @@ using System.Text;
 
 namespace QueryMutilator.Core
 {
-    public class TextGenerator : IRandomParticipant
+    public class SyntheticTextGenerator : IRandomParticipant
     {
         #region Constructors
 
-        public TextGenerator(int randomSeed)
+        public SyntheticTextGenerator()
+        {
+            this.RandomProvider = new RandomProvider();
+        }
+
+        public SyntheticTextGenerator(int randomSeed)
         {
             this.RandomProvider = new RandomProvider(randomSeed);
         }
 
-        public TextGenerator(IRandomProvider randomGenerator)
+        public SyntheticTextGenerator(IRandomProvider randomGenerator)
         {
             this.RandomProvider = randomGenerator;
         }

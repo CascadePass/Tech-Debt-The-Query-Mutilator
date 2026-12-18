@@ -11,8 +11,8 @@ namespace QueryMutilator.Tests
         [TestMethod]
         public void GenerateFilename_WithSeed_IsDeterministic()
         {
-            var first = new TextGenerator(123456);
-            var second = new TextGenerator(123456);
+            var first = new SyntheticTextGenerator(123456);
+            var second = new SyntheticTextGenerator(123456);
 
             string fist_result = first.GenerateFilename();
             string second_result = second.GenerateFilename();
@@ -25,8 +25,8 @@ namespace QueryMutilator.Tests
         [TestMethod]
         public void GenerateFilename_WithRandomProvider_IsDeterministic()
         {
-            var first = new TextGenerator(new RandomProvider(123));
-            var second = new TextGenerator(new RandomProvider(123));
+            var first = new SyntheticTextGenerator(new RandomProvider(123));
+            var second = new SyntheticTextGenerator(new RandomProvider(123));
 
             string fist_result = first.GenerateFilename();
             string second_result = second.GenerateFilename();
@@ -39,7 +39,7 @@ namespace QueryMutilator.Tests
         [TestMethod]
         public void GenerateFilename_CanGenerateExtensionlessFile()
         {
-            var textGenerator = new TextGenerator(new RandomProvider(123));
+            var textGenerator = new SyntheticTextGenerator(new RandomProvider(123));
             bool foundExtensionlessFile = false;
 
             for (int i = 0; i < 100; i++)
@@ -58,7 +58,7 @@ namespace QueryMutilator.Tests
         [TestMethod]
         public void GenerateFilename_CanGenerateFileExtension()
         {
-            var textGenerator = new TextGenerator(new RandomProvider(123));
+            var textGenerator = new SyntheticTextGenerator(new RandomProvider(123));
             bool foundFileWithExtension = false;
 
             for (int i = 0; i < 100; i++)
@@ -83,7 +83,7 @@ namespace QueryMutilator.Tests
         {
             // Explicitly seed the P-RNG so each test run is identical.
             RandomProvider randomProvider = new RandomProvider(seed);
-            TextGenerator textGenerator = new TextGenerator(randomProvider);
+            SyntheticTextGenerator textGenerator = new SyntheticTextGenerator(randomProvider);
 
             int generatedEmpty = 0, generatedContent = 0, executions = 0;
 

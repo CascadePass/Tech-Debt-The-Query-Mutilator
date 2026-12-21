@@ -115,6 +115,36 @@ namespace QueryMutilator.Core.Tests.SQL.Tokenization
         }
 
         [TestMethod]
+        [DataRow("N'Hello'")]
+        [DataRow("N''")]
+        [DataRow("N'Fred''s Lake'")]
+        [DataRow("N'/* Not a comment */'")]
+        [DataRow("N'-- Not a comment'")]
+        public void Tokenize_UnicodeStringLiteral_ReturnsSingleToken(string input)
+        {
+            var parser = new SqlTokenizer();
+            var tokens = parser.Tokenize(input);
+
+            Assert.HasCount(1, tokens);
+            Assert.AreEqual(SqlTokenType.StringLiteral, tokens[0].Type);
+            Assert.AreEqual(input, tokens[0].Text);
+        }
+
+        [TestMethod]
+        public void Tokenize_UnicodeLiteralAfterParenthesis_PreservesPrefix()
+        {
+            var parser = new SqlTokenizer();
+
+            var tokens = parser.Tokenize("SELECT(N'Hello')");
+
+            Assert.HasCount(3, tokens);
+            Assert.AreEqual("SELECT(", tokens[0].Text);
+            Assert.AreEqual("N'Hello'", tokens[1].Text);
+            Assert.AreEqual(SqlTokenType.StringLiteral, tokens[1].Type);
+            Assert.AreEqual(")", tokens[2].Text);
+        }
+
+        [TestMethod]
         public void Tokenize_BracketedIdentifier_ReturnsIdentifierToken()
         {
             var sqlText = "SELECT [Order Details]";

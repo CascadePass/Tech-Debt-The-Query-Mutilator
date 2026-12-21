@@ -11,7 +11,7 @@ namespace QueryMutilator.Core.Tests.SQL.Tokenization
             string sql = "Select * From sys.objects;";
             SqlToken token = new(sql, 9, 4, SqlTokenType.Text);
 
-            Assert.AreEqual(sql, token.FullText);
+            Assert.AreEqual(sql, token.SourceText);
         }
 
         [TestMethod]

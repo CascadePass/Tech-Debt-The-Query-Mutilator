@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace QueryMutilator.Core.Randomness
 {
@@ -26,5 +27,8 @@ namespace QueryMutilator.Core.Randomness
         string GetString(RandomTextOptions randomTextOptions);
         string GetString(StringLengthOptions lengthOptions, CharacterType characterType);
         string GetUppercaseLetter();
+
+        T Choose<T>(params T[] args);
+        T Choose<T>(IReadOnlyList<T> values);
     }
 }

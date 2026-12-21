@@ -23,7 +23,30 @@ namespace QueryMutilator.Core.SQL.Tokenization
 
                 SqlTokenType tokenType;
 
-                if (char.IsWhiteSpace(c))
+                if (c == 'N' && next == '\'')
+                {
+                    tokenType = SqlTokenType.StringLiteral;
+                    i += 2;
+
+                    while (i < sql.Length)
+                    {
+                        if (sql[i] == '\'')
+                        {
+                            if (i + 1 < sql.Length &&
+                                sql[i + 1] == '\'')
+                            {
+                                i += 2;
+                                continue;
+                            }
+
+                            i++;
+                            break;
+                        }
+
+                        i++;
+                    }
+                }
+                else  if (char.IsWhiteSpace(c))
                 {
                     tokenType = SqlTokenType.Whitespace;
 
@@ -141,6 +164,7 @@ namespace QueryMutilator.Core.SQL.Tokenization
                             current == '\'' ||
                             current == '[' ||
                             current == '"' ||
+                            (current == 'N' && following == '\'') ||
                             (current == '-' && following == '-') ||
                             (current == '/' && following == '*'))
                         {

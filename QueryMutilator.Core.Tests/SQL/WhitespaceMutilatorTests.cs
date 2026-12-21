@@ -21,7 +21,7 @@ namespace QueryMutilator.Core.Tests.SQL
         {
             WhitespaceMutilator whitespaceMutilator = new(new(123456));
 
-            Assert.AreEqual($" {sql.Trim()} ", whitespaceMutilator.Compress(sql));
+            Assert.AreEqual(sql.Trim(), whitespaceMutilator.Compress(sql));
         }
 
         //[TestMethod]

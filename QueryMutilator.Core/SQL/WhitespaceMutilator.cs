@@ -64,26 +64,32 @@ namespace QueryMutilator.Core.SQL
 
             StringBuilder result = new();
 
-            SqlToken previousToken = null;
-            foreach (var token in tokens)
+            for (int i = 0; i < tokens.Count; i++)
             {
-                if (token.Type == SqlTokenType.Whitespace)
+                var token = tokens[i];
+
+                if (token.Type != SqlTokenType.Whitespace)
                 {
-                    if (previousToken is not null && previousToken.Type == SqlTokenType.Comment && previousToken.Text.StartsWith("--"))
-                    {
-                        result.Append(Environment.NewLine);
-                    }
-                    else if (token.Type == SqlTokenType.Whitespace)
-                    {
-                        result.Append(' ');
-                    }
+                    result.Append(token.Text);
+                    continue;
+                }
+
+                // Don't preserve leading or trailing whitespace.
+                if (i == 0 || i == tokens.Count - 1)
+                {
+                    continue;
+                }
+
+                var previousToken = tokens[i - 1];
+
+                if (previousToken.Type == SqlTokenType.Comment && previousToken.Text.StartsWith("--"))
+                {
+                    result.Append(Environment.NewLine);
                 }
                 else
                 {
-                    result.Append(token.Text);
+                    result.Append(' ');
                 }
-
-                previousToken = token;
             }
 
             return result.ToString();

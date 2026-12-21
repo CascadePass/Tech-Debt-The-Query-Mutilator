@@ -5,8 +5,43 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:QueryMutilator.App"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Tech Debt: The Query Mutilator" Height="450" Width="800">
+    <Window.DataContext>
+        <local:Workspace />
+    </Window.DataContext>
 
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="70*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="30*" />
+        </Grid.ColumnDefinitions>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="50*" />
+            </Grid.RowDefinitions>
+
+            <TextBox Text="{Binding SourceQuery}" Style="{StaticResource SQL.TextBox}" />
+            <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" Height="4" ResizeDirection="Rows" />
+            <Grid Grid.Row="2">
+                <TextBox Text="{Binding GeneratedQuery}" Style="{StaticResource SQL.TextBox}" />
+                <Button Background="Transparent" BorderThickness="0" HorizontalAlignment="Right" VerticalAlignment="Top" Opacity=".4" Margin="0,12,24,0">
+                    <TextBlock Text="&#xE11C;" FontFamily="Segoe MDL2 Assets" FontWeight="SemiBold" FontSize="16" />
+                </Button>
+            </Grid>
+        </Grid>
+
+        <GridSplitter Grid.Column="1" VerticalAlignment="Stretch" Width="4" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" />
+
+        <Border Grid.Column="2" Background="{DynamicResource ControlPanel.Background}">
+            <StackPanel>
+                <Button Content="Remove Whitespace" Command="{Binding RemoveWhitespaceCommand}" />
+                <Button Content="Add Whitespace" Command="{Binding AddWhitespaceCommand}" />
+                <Button Content="Remove Comments" Command="{Binding RemoveCommentsCommand}" />
+            </StackPanel>
+        </Border>
     </Grid>
 </Window>

@@ -38,7 +38,7 @@ namespace QueryMutilator.Core.Tests.SQL.Tokenization
 
             Assert.IsNotNull(tokens);
             Assert.IsGreaterThanOrEqualTo(1, tokens.Count);
-            Assert.AreEqual(input, tokens[0].FullText);
+            Assert.AreEqual(input, tokens[0].SourceText);
         }
 
         /// <summary>

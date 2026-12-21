@@ -20,7 +20,7 @@ namespace QueryMutilator.Core.SQL.Tokenization
         /// <summary>
         /// Initializes a new instance of the <see cref="SqlToken"/> class.
         /// </summary>
-        /// <param name="fullText">
+        /// <param name="sourceText">
         /// The original SQL text from which the token was identified.
         /// </param>
         /// <param name="startIndex">
@@ -33,41 +33,41 @@ namespace QueryMutilator.Core.SQL.Tokenization
         /// The lexical category assigned to the token.
         /// </param>
         /// <exception cref="ArgumentNullException">
-        /// Thrown when <paramref name="fullText"/> is null.
+        /// Thrown when <paramref name="sourceText"/> is null.
         /// </exception>
         /// <exception cref="ArgumentOutOfRangeException">
         /// Thrown when the specified span is outside the bounds of the original text.
         /// </exception>
-        public SqlToken(string fullText, int startIndex, int length, SqlTokenType type)
+        public SqlToken(string sourceText, int startIndex, int length, SqlTokenType type)
         {
             #region Sanity Checks
 
-            ArgumentNullException.ThrowIfNull(fullText, nameof(fullText));
+            ArgumentNullException.ThrowIfNull(sourceText, nameof(sourceText));
 
-            if(startIndex < 0 || startIndex >= fullText.Length)
+            if(startIndex < 0 || startIndex >= sourceText.Length)
             {
                 throw new ArgumentOutOfRangeException(
                     nameof(startIndex),
-                    $"startIndex must be between 0 and {fullText.Length - 1}.");
+                    $"startIndex must be between 0 and {sourceText.Length - 1}.");
             }
 
-            if (length < 0 || length > fullText.Length)
+            if (length < 0 || length > sourceText.Length)
             {
                 throw new ArgumentOutOfRangeException(
                     nameof(length),
-                    $"length must be between 0 and {fullText.Length - 1}.");
+                    $"length must be between 0 and {sourceText.Length - 1}.");
             }
 
-            if (startIndex + length > fullText.Length)
+            if (startIndex + length > sourceText.Length)
             {
                 throw new ArgumentOutOfRangeException(
                     nameof(length),
-                    $"startIndex + length must refer to a location within the string.");
+                    $"startIndex + length must be between 0 and {sourceText.Length - 1}.");
             }
 
             #endregion
 
-            this.FullText = fullText;
+            this.SourceText = sourceText;
             this.StartIndex = startIndex;
             this.Length = length;
             this.Type = type;
@@ -80,11 +80,11 @@ namespace QueryMutilator.Core.SQL.Tokenization
         /// <summary>
         /// Gets the original SQL text from which this token was extracted.
         /// </summary>
-        public string FullText { get; }
+        public string SourceText { get; }
 
         /// <summary>
         /// Gets the zero-based starting position of the token within
-        /// <see cref="FullText"/>.
+        /// <see cref="SourceText"/>.
         /// </summary>
         public int StartIndex { get; }
 
@@ -97,11 +97,11 @@ namespace QueryMutilator.Core.SQL.Tokenization
         /// Gets the textual content represented by this token.
         /// </summary>
         /// <remarks>
-        /// The value is calculated from <see cref="FullText"/>,
+        /// The value is calculated from <see cref="SourceText"/>,
         /// <see cref="StartIndex"/>, and <see cref="Length"/>.
         /// No additional copy of the token text is stored.
         /// </remarks>
-        public string Text => this.FullText.Substring(this.StartIndex, this.Length);
+        public string Text => this.SourceText.Substring(this.StartIndex, this.Length);
 
         /// <summary>
         /// Gets the lexical type assigned to the token.
@@ -112,7 +112,7 @@ namespace QueryMutilator.Core.SQL.Tokenization
 
         /// <summary>
         /// Gets a string containing <see cref="Text"/> along with its
-        /// bounds in <see cref="FullText"/>.
+        /// bounds in <see cref="SourceText"/>.
         /// </summary>
         public override string ToString()
         {

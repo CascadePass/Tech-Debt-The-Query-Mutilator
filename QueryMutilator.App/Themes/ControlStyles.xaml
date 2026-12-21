@@ -1,0 +1,25 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Style TargetType="GridSplitter">
+        <Setter Property="Background" Value="{DynamicResource Splitter.Background}" />
+
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource Splitter.Background.MouseOver}" />
+            </Trigger>
+            <Trigger Property="IsMouseCaptured" Value="True">
+                <Setter Property="Background" Value="{DynamicResource Splitter.Background.Pressed}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="SQL.TextBox" TargetType="TextBox">
+        <Setter Property="FontFamily" Value="Consolas" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Background" Value="{DynamicResource SQL.TextBox.Background}" />
+        <Setter Property="Foreground" Value="{DynamicResource SQL.TextBox.Foreground}" />
+        <Setter Property="AcceptsReturn" Value="True" />
+    </Style>
+    
+</ResourceDictionary>

@@ -1,0 +1,23 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="Splitter.Background" Color="LightBlue" />
+    <SolidColorBrush x:Key="Splitter.Background.MouseOver" Color="Purple" />
+    <SolidColorBrush x:Key="Splitter.Background.Pressed" Color="PaleVioletRed" />
+
+    <LinearGradientBrush x:Key="SQL.TextBox.Background" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FFEFE0" Offset="0.0"/>
+        <GradientStop Color="#FFEEDD" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="SQL.TextBox.Foreground" Color="DarkBlue" />
+
+
+    <LinearGradientBrush x:Key="ControlPanel.Background" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="Red" Offset="0.0"/>
+        <GradientStop Color="Orange" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="ControlPanel.Foreground" Color="Black" />
+
+</ResourceDictionary>

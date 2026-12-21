@@ -1,5 +1,4 @@
-﻿using QueryMutilator.Core;
-using QueryMutilator.Core.Randomness;
+﻿using QueryMutilator.Core.Randomness;
 using System;
 
 namespace QueryMutilator.Tests.Randomness
@@ -184,5 +183,41 @@ namespace QueryMutilator.Tests.Randomness
 
             Assert.AreEqual(string.Empty, result);
         }
+
+        [TestMethod]
+        public void Choose_SingleItem_AlwaysReturnsItem()
+        {
+            var provider = new RandomProvider(123);
+
+            string result = provider.Choose(["mdy"]);
+
+            Assert.AreEqual("mdy", result);
+        }
+
+        [TestMethod]
+        public void Choose_EmptyCollection_ThrowsArgumentException()
+        {
+            var provider = new RandomProvider(123);
+
+            Assert.Throws<ArgumentException>(
+                () => provider.Choose(Array.Empty<string>()));
+        }
+
+        [TestMethod]
+        public void Choose_SameSeed_ProducesSameSequence()
+        {
+            var first = new RandomProvider(123);
+            var second = new RandomProvider(123);
+
+            string[] values = ["mdy", "dmy", "ymd", "ydm", "myd", "dym"];
+
+            for (int i = 0; i < 100; i++)
+            {
+                Assert.AreEqual(
+                    first.Choose(values),
+                    second.Choose(values));
+            }
+        }
+
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Text;
 
 namespace QueryMutilator.Core.Randomness
@@ -253,6 +254,27 @@ namespace QueryMutilator.Core.Randomness
         #endregion
 
         #endregion
+
+
+        public T Choose<T>(params T[] args)
+        {
+            return this.Choose((IReadOnlyList<T>)args);
+        }
+
+        public T Choose<T>(IReadOnlyList<T> values)
+        {
+            ArgumentNullException.ThrowIfNull(values);
+
+            if (values.Count == 0)
+            {
+                throw new ArgumentException("The collection must contain at least one item.", nameof(values));
+            }
+
+            int index = this.GetNumber(0, values.Count - 1);
+
+            return values[index];
+        }
+
 
         #region Internal utility methods
 

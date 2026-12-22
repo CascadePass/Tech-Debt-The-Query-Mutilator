@@ -10,15 +10,7 @@ The goal is to demonstrate why coding practices such as meaningful structure, fo
 
 ## Examples
 
-A readable query:
-
-SELECT
-    CustomerId,
-    CustomerName
-FROM dbo.Customers
-WHERE IsActive = 1;
-
-may be transformed through techniques such as:
+A readable query may be transformed through techniques such as:
 
 * Removal of helpful formatting and indentation
 * Insertion of distracting or excessive whitespace

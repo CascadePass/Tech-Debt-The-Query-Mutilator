@@ -80,6 +80,12 @@ namespace QueryMutilator.Core.SQL
                     continue;
                 }
 
+                var nextToken = tokens[i + 1];
+                if (nextToken.Text == ";")
+                {
+                    continue;
+                }
+
                 var previousToken = tokens[i - 1];
 
                 if (previousToken.Type == SqlTokenType.Comment && previousToken.Text.StartsWith("--"))

@@ -65,7 +65,7 @@ namespace QueryMutilator.Core.Tests.SQL.Tokenization
             Assert.HasCount(3, tokens, "Expected 3 tokens:  (Whitespace), (Select), (Whitespace)");
 
             Assert.AreEqual(SqlTokenType.Whitespace, tokens[0].Type);
-            Assert.AreEqual(SqlTokenType.Text, tokens[1].Type);
+            Assert.AreEqual(SqlTokenType.Instruction, tokens[1].Type);
             Assert.AreEqual(SqlTokenType.Whitespace, tokens[2].Type);
 
             Assert.AreEqual("\t", tokens[0].Text);
@@ -106,7 +106,7 @@ namespace QueryMutilator.Core.Tests.SQL.Tokenization
 
             Assert.HasCount(7, tokens);
 
-            Assert.AreEqual(SqlTokenType.Text, tokens[0].Type);
+            Assert.AreEqual(SqlTokenType.Instruction, tokens[0].Type);
             Assert.AreEqual(SqlTokenType.Whitespace, tokens[1].Type);
             Assert.AreEqual(SqlTokenType.StringLiteral, tokens[2].Type);
             Assert.AreEqual(SqlTokenType.Whitespace, tokens[3].Type);
@@ -197,25 +197,25 @@ namespace QueryMutilator.Core.Tests.SQL.Tokenization
             Assert.HasCount(7, tokens);
 
             Assert.AreEqual("Select", tokens[0].Text);
-            Assert.AreEqual(SqlTokenType.Text, tokens[0].Type);
+            Assert.AreEqual(SqlTokenType.Instruction, tokens[0].Type);
 
             Assert.AreEqual(" ", tokens[1].Text);
             Assert.AreEqual(SqlTokenType.Whitespace, tokens[1].Type);
 
             Assert.AreEqual("SomeColumn", tokens[2].Text);
-            Assert.AreEqual(SqlTokenType.Text, tokens[2].Type);
+            Assert.AreEqual(SqlTokenType.Instruction, tokens[2].Type);
 
             Assert.AreEqual(" ", tokens[3].Text);
             Assert.AreEqual(SqlTokenType.Whitespace, tokens[3].Type);
 
             Assert.AreEqual("From", tokens[4].Text);
-            Assert.AreEqual(SqlTokenType.Text, tokens[4].Type);
+            Assert.AreEqual(SqlTokenType.Instruction, tokens[4].Type);
 
             Assert.AreEqual(" ", tokens[5].Text);
             Assert.AreEqual(SqlTokenType.Whitespace, tokens[5].Type);
 
             Assert.AreEqual("SomeTable", tokens[6].Text);
-            Assert.AreEqual(SqlTokenType.Text, tokens[6].Type);
+            Assert.AreEqual(SqlTokenType.Instruction, tokens[6].Type);
         }
 
         [TestMethod]
@@ -234,25 +234,25 @@ namespace QueryMutilator.Core.Tests.SQL.Tokenization
             Assert.HasCount(7, tokens);
 
             Assert.AreEqual("Select", tokens[0].Text);
-            Assert.AreEqual(SqlTokenType.Text, tokens[0].Type);
+            Assert.AreEqual(SqlTokenType.Instruction, tokens[0].Type);
 
             Assert.AreEqual(" ", tokens[1].Text);
             Assert.AreEqual(SqlTokenType.Whitespace, tokens[1].Type);
 
             Assert.AreEqual("Some_Column", tokens[2].Text);
-            Assert.AreEqual(SqlTokenType.Text, tokens[2].Type);
+            Assert.AreEqual(SqlTokenType.Instruction, tokens[2].Type);
 
             Assert.AreEqual(" ", tokens[3].Text);
             Assert.AreEqual(SqlTokenType.Whitespace, tokens[3].Type);
 
             Assert.AreEqual("From", tokens[4].Text);
-            Assert.AreEqual(SqlTokenType.Text, tokens[4].Type);
+            Assert.AreEqual(SqlTokenType.Instruction, tokens[4].Type);
 
             Assert.AreEqual(" ", tokens[5].Text);
             Assert.AreEqual(SqlTokenType.Whitespace, tokens[5].Type);
 
             Assert.AreEqual("Some_Table", tokens[6].Text);
-            Assert.AreEqual(SqlTokenType.Text, tokens[6].Type);
+            Assert.AreEqual(SqlTokenType.Instruction, tokens[6].Type);
         }
 
         [TestMethod]
@@ -286,7 +286,7 @@ namespace QueryMutilator.Core.Tests.SQL.Tokenization
             Assert.AreEqual(SqlTokenType.Whitespace, tokens[1].Type);
             Assert.AreEqual(expectedWhitespace, tokens[1].Text);
 
-            Assert.AreEqual(SqlTokenType.Text, tokens[2].Type);
+            Assert.AreEqual(SqlTokenType.Instruction, tokens[2].Type);
             Assert.AreEqual("SELECT", tokens[2].Text);
         }        
 
@@ -316,7 +316,7 @@ namespace QueryMutilator.Core.Tests.SQL.Tokenization
             Assert.AreEqual(SqlTokenType.Comment, tokens[0].Type);
             Assert.AreEqual("/* Outer /* Inner */ Outer */", tokens[0].Text);
 
-            Assert.AreEqual(SqlTokenType.Text, tokens[^1].Type);
+            Assert.AreEqual(SqlTokenType.Instruction, tokens[^1].Type);
             Assert.AreEqual("SELECT", tokens[1].Text);
         }
 

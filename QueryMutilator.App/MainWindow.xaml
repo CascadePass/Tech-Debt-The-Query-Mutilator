@@ -17,30 +17,36 @@
             <ColumnDefinition Width="30*" />
         </Grid.ColumnDefinitions>
 
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="50*" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="50*" />
-            </Grid.RowDefinitions>
-
-            <TextBox Text="{Binding SourceQuery}" Style="{StaticResource SQL.TextBox}" />
-            <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" Height="4" ResizeDirection="Rows" />
-            <Grid Grid.Row="2">
-                <TextBox Text="{Binding GeneratedQuery}" Style="{StaticResource SQL.TextBox}" />
-                <Button Background="Transparent" BorderThickness="0" HorizontalAlignment="Right" VerticalAlignment="Top" Opacity=".4" Margin="0,12,24,0">
-                    <TextBlock Text="&#xE11C;" FontFamily="Segoe MDL2 Assets" FontWeight="SemiBold" FontSize="16" />
-                </Button>
-            </Grid>
-        </Grid>
+        <TextBox Text="{Binding Query}" Style="{StaticResource SQL.TextBox}" />
 
         <GridSplitter Grid.Column="1" VerticalAlignment="Stretch" Width="4" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" />
 
         <Border Grid.Column="2" Background="{DynamicResource ControlPanel.Background}">
             <StackPanel>
-                <Button Content="Remove Whitespace" Command="{Binding RemoveWhitespaceCommand}" />
-                <Button Content="Add Whitespace" Command="{Binding AddWhitespaceCommand}" />
-                <Button Content="Remove Comments" Command="{Binding RemoveCommentsCommand}" />
+                <Button Command="{Binding RemoveWhitespaceCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE123;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
+                        <TextBlock Text="Remove Whitespace" FontSize="16" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding AddWhitespaceCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE18A;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
+                        <TextBlock Text="Add Whitespace" FontSize="16" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding RemoveCommentsCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE134;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
+                        <TextBlock Text="Remove Comments" FontSize="16" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding AddCommentsCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE15F;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
+                        <TextBlock Text="Add Comments" FontSize="16" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
             </StackPanel>
         </Border>
     </Grid>

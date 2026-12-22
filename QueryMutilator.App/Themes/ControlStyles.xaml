@@ -20,6 +20,8 @@
         <Setter Property="Background" Value="{DynamicResource SQL.TextBox.Background}" />
         <Setter Property="Foreground" Value="{DynamicResource SQL.TextBox.Foreground}" />
         <Setter Property="AcceptsReturn" Value="True" />
+        <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
     </Style>
     
 </ResourceDictionary>

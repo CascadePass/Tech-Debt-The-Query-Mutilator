@@ -151,7 +151,7 @@ namespace QueryMutilator.Core.SQL.Tokenization
                 }
                 else
                 {
-                    tokenType = SqlTokenType.Text;
+                    tokenType = SqlTokenType.Instruction;
 
                     while (i < sql.Length)
                     {

@@ -41,5 +41,12 @@ namespace QueryMutilator.Core.Tests.SQL.Tokenization
         {
             Assert.Throws<ArgumentOutOfRangeException>(() => new SqlToken("   ", 3, 2, SqlTokenType.Identifier));
         }
+
+        [TestMethod]
+        public void Constructor_TypeIsNone_ThrowsArgumentOutOfRangeException()
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => new SqlToken(" ", 1, 2, SqlTokenType.None));
+        }
+
     }
 }

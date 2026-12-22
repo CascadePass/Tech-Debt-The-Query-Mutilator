@@ -9,7 +9,7 @@ namespace QueryMutilator.Core.Tests.SQL.Tokenization
         public void Constructor_Preserves_OriginalQuery()
         {
             string sql = "Select * From sys.objects;";
-            SqlToken token = new(sql, 9, 4, SqlTokenType.Text);
+            SqlToken token = new(sql, 9, 4, SqlTokenType.Instruction);
 
             Assert.AreEqual(sql, token.SourceText);
         }
@@ -18,16 +18,16 @@ namespace QueryMutilator.Core.Tests.SQL.Tokenization
         public void Constructor_Preserves_TokenType()
         {
             string sql = "Select * From sys.objects;";
-            SqlToken token = new(sql, 9, 4, SqlTokenType.Text);
+            SqlToken token = new(sql, 9, 4, SqlTokenType.Instruction);
 
-            Assert.AreEqual(SqlTokenType.Text, token.Type);
+            Assert.AreEqual(SqlTokenType.Instruction, token.Type);
         }
 
         [TestMethod]
         public void Constructor_Preserves_SpanRanges()
         {
             string sql = "Select * From sys.objects;";
-            SqlToken token = new(sql, 9, 4, SqlTokenType.Text);
+            SqlToken token = new(sql, 9, 4, SqlTokenType.Instruction);
 
             Assert.AreEqual(9, token.StartIndex);
             Assert.AreEqual(4, token.Length);
@@ -37,7 +37,7 @@ namespace QueryMutilator.Core.Tests.SQL.Tokenization
         public void Constructor_Captures_SpanText()
         {
             string sql = "Select * From sys.objects;";
-            SqlToken token = new(sql, 9, 4, SqlTokenType.Text);
+            SqlToken token = new(sql, 9, 4, SqlTokenType.Instruction);
 
             Assert.AreEqual(sql.Substring(9, 4), token.Text);
         }
@@ -46,7 +46,7 @@ namespace QueryMutilator.Core.Tests.SQL.Tokenization
         public void ToString_ContainsTokenText()
         {
             string sql = "Select * From sys.objects;";
-            SqlToken token = new(sql, 9, 4, SqlTokenType.Text);
+            SqlToken token = new(sql, 9, 4, SqlTokenType.Instruction);
 
             Assert.Contains(token.Text, "From");
         }

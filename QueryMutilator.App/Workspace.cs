@@ -8,8 +8,7 @@ namespace QueryMutilator.App
     {
         #region Private Fields
 
-        private string sourceQuery;
-        private string generatedQuery;
+        private string query;
         private bool isBusy;
 
         #endregion
@@ -18,21 +17,15 @@ namespace QueryMutilator.App
 
         public Workspace()
         {
-            this.sourceQuery = "\r\n--Basic Test Query\r\n\r\nSelect\r\n\t*\r\nFrom\r\n\tsys.objects /* Internal MS View listing database objects */;\r\n";
+            this.query = "\r\n--Basic Test Query\r\n\r\nSelect\r\n\t*\r\nFrom\r\n\tsys.objects /* Internal MS View listing database objects */;\r\n";
         }
 
         #endregion
 
-        public string SourceQuery
+        public string Query
         {
-            get => this.sourceQuery;
-            set => this.SetPropertyValue(ref this.sourceQuery, value, nameof(this.SourceQuery));
-        }
-
-        public string GeneratedQuery
-        {
-            get => this.generatedQuery;
-            set => this.SetPropertyValue(ref this.generatedQuery, value, nameof(this.GeneratedQuery));
+            get => this.query;
+            set => this.SetPropertyValue(ref this.query, value, nameof(this.Query));
         }
 
         public bool IsBusy
@@ -49,24 +42,32 @@ namespace QueryMutilator.App
 
         public ICommand RemoveCommentsCommand => new DelegateCommand(this.RemoveComments);
 
+        public ICommand AddCommentsCommand => new DelegateCommand(this.AddComments);
+
         #endregion
 
         public void RemoveWhitespace()
         {
             TSqlMutilator mutilator = new();
-            this.GeneratedQuery = mutilator.RemoveUnnecessaryWhitespace(this.SourceQuery);
+            this.Query = mutilator.RemoveUnnecessaryWhitespace(this.Query);
         }
 
         public void AddWhitespace()
         {
             TSqlMutilator mutilator = new();
-            this.GeneratedQuery = mutilator.AddUnnecessaryWhitespace(this.SourceQuery);
+            this.Query = mutilator.AddUnnecessaryWhitespace(this.Query);
         }
 
         public void RemoveComments()
         {
             TSqlMutilator mutilator = new();
-            this.GeneratedQuery = mutilator.RemoveComments(this.SourceQuery);
+            this.Query = mutilator.RemoveComments(this.Query);
+        }
+
+        public void AddComments()
+        {
+            CommentMutilator mutilator = new(Core.ScriptingLanguage.TSQL);
+            this.Query = mutilator.AddComments(this.Query);
         }
     }
 }

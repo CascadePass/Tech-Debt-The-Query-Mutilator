@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 
 namespace QueryMutilator.Core.SQL.Tokenization
 {
@@ -13,6 +14,7 @@ namespace QueryMutilator.Core.SQL.Tokenization
     /// This allows tokenization to operate efficiently while preserving the
     /// original source text.
     /// </remarks>
+    [DebuggerDisplay("{Text} ({StartIndex}; {Length})")]
     public class SqlToken
     {
         #region Constructor
@@ -43,6 +45,11 @@ namespace QueryMutilator.Core.SQL.Tokenization
             #region Sanity Checks
 
             ArgumentNullException.ThrowIfNull(sourceText, nameof(sourceText));
+
+            if (type == SqlTokenType.None)
+            {
+                throw new ArgumentOutOfRangeException(nameof(type), "Type must have a value.");
+            }
 
             if(startIndex < 0 || startIndex >= sourceText.Length)
             {
@@ -116,7 +123,7 @@ namespace QueryMutilator.Core.SQL.Tokenization
         /// </summary>
         public override string ToString()
         {
-            return $"{this.Text} ({this.StartIndex:N0}; {this.Length:N0}";
+            return this.Text;
         }
     }
 }

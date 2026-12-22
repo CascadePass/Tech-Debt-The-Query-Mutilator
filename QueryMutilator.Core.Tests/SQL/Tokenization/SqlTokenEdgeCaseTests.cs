@@ -9,7 +9,7 @@ namespace QueryMutilator.Core.Tests.SQL.Tokenization
         public void Handles_Single_Token_In_FullString()
         {
             string sql = "Select";
-            SqlToken token = new(sql, 0, 6, SqlTokenType.Text);
+            SqlToken token = new(sql, 0, 6, SqlTokenType.Instruction);
 
             Assert.AreEqual(sql, token.Text);
         }
@@ -18,7 +18,7 @@ namespace QueryMutilator.Core.Tests.SQL.Tokenization
         public void ZeroLength_IsAccepted()
         {
             string sql = "Select * From sys.objects;";
-            SqlToken token = new(sql, 7, 0, SqlTokenType.Text);
+            SqlToken token = new(sql, 7, 0, SqlTokenType.Instruction);
 
             Assert.AreEqual(0, token.Length);
         }

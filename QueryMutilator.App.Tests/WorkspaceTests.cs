@@ -28,40 +28,29 @@ namespace QueryMutilator.App.Tests
             Workspace instance = new();
         }
 
-        #region SourceQuery
+        #region Query
 
         /// <summary>
         /// WPF encourages properties with backing fields, this test is
         /// here to catch typos where a property operates on the wrong
         /// member field.
         /// </summary>
-        /// <remarks>
-        /// It's easy in WPF ViewModels to introduce copy/paste bugs like
-        /// 
-        /// public string GeneratedQuery
-        /// {
-        ///    get => this.sourceQuery;
-        ///    set => this.SetProperty(ref this.generatedQuery, value);
-        /// }
-        /// 
-        /// Tests like this will find this kind of bug.
-        /// </remarks>
         [TestMethod]
-        public void SourceQuery_BackedCorrectly()
+        public void Query_BackedCorrectly()
         {
             string value = "123456789";
             Workspace instance = new();
 
             // The test needs to assign a value that the property doesn't
             // already have.
-            Assert.AreNotEqual(value, instance.SourceQuery);
+            Assert.AreNotEqual(value, instance.Query);
 
-            instance.SourceQuery = value;
-            Assert.AreEqual(value, instance.SourceQuery);
+            instance.Query = value;
+            Assert.AreEqual(value, instance.Query);
         }
 
         [TestMethod]
-        public void SourceQuery_WhenChanged_RaisesPropertyChanged()
+        public void Query_WhenChanged_RaisesPropertyChanged()
         {
             Workspace instance = new();
 
@@ -72,49 +61,9 @@ namespace QueryMutilator.App.Tests
                 changedProperty = args.PropertyName;
             };
 
-            instance.SourceQuery = "SELECT 1";
+            instance.Query = "SELECT 1";
 
-            Assert.AreEqual(nameof(Workspace.SourceQuery), changedProperty);
-        }
-
-        #endregion
-
-        #region GeneratedQuery
-
-        /// <summary>
-        /// WPF encourages properties with backing fields, this test is
-        /// here to catch typos where a property operates on the wrong
-        /// member field.
-        /// </summary>
-        [TestMethod]
-        public void GeneratedQuery_BackedCorrectly()
-        {
-            string value = "123456789";
-            Workspace instance = new();
-
-            // The test needs to assign a value that the property doesn't
-            // already have.
-            Assert.AreNotEqual(value, instance.GeneratedQuery);
-
-            instance.GeneratedQuery = value;
-            Assert.AreEqual(value, instance.GeneratedQuery);
-        }
-
-        [TestMethod]
-        public void GeneratedQuery_WhenChanged_RaisesPropertyChanged()
-        {
-            Workspace instance = new();
-
-            string changedProperty = null;
-
-            instance.PropertyChanged += (sender, args) =>
-            {
-                changedProperty = args.PropertyName;
-            };
-
-            instance.GeneratedQuery = "SELECT 1";
-
-            Assert.AreEqual(nameof(Workspace.GeneratedQuery), changedProperty);
+            Assert.AreEqual(nameof(Workspace.Query), changedProperty);
         }
 
         #endregion
@@ -156,18 +105,6 @@ namespace QueryMutilator.App.Tests
         }
 
         #endregion
-
-        [TestMethod]
-        public void SourceAndGeneratedQuery_MaintainIndependentValues()
-        {
-            Workspace instance = new();
-
-            instance.SourceQuery = "Original SQL";
-            instance.GeneratedQuery = "Mutilated SQL";
-
-            Assert.AreEqual("Original SQL", instance.SourceQuery);
-            Assert.AreEqual("Mutilated SQL", instance.GeneratedQuery);
-        }
 
         #region Commands (exist)
 

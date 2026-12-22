@@ -1,4 +1,5 @@
-﻿using QueryMutilator.Core.SQL;
+﻿using Microsoft.Testing.Platform.TestHostOrchestrator;
+using QueryMutilator.Core.SQL;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -93,6 +94,20 @@ namespace QueryMutilator.Core.Tests.SQL
             Assert.AreEqual(
                 $"SELECT 1 -- Comment{Environment.NewLine}SELECT 2",
                 result);
+        }
+
+        [TestMethod]
+        public void Compress_RemovesWhitespaceBetweenNormalTextAndStatementTerminator()
+        {
+            WhitespaceMutilator mutilator = new(new(-10));
+
+            string input = "Select * From sys.objects ;";
+            string expected = "Select * From sys.objects;";
+
+            string result = mutilator.Compress(input);
+
+            Assert.AreEqual(expected, result);
+
         }
     }
 }

@@ -1,15 +1,32 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace QueryMutilator.Core.SQL.Tokenization
 {
     public class SqlTokenizer
     {
+        #region Constructors
+
+        public SqlTokenizer() { }
+
+        public SqlTokenizer(string sqlText)
+        {
+            this.Tokenize(sqlText);
+        }
+
+        #endregion
+
+        public string SqlText { get; private set; }
+
+        public List<SqlToken> Tokens { get; private set; }
+
         public List<SqlToken> Tokenize(string sql)
         {
             ArgumentNullException.ThrowIfNull(sql);
 
             List<SqlToken> tokens = [];
+            this.SqlText = sql;
 
             int i = 0;
 
@@ -149,9 +166,14 @@ namespace QueryMutilator.Core.SQL.Tokenization
                         i++;
                     }
                 }
+                else if (c == '(' || c == ')' || c == ';' || c == ',')
+                {
+                    tokenType = SqlTokenType.Punctuation;
+                    i++;
+                }
                 else
                 {
-                    tokenType = SqlTokenType.Instruction;
+                    tokenType = SqlTokenType.Text;
 
                     while (i < sql.Length)
                     {
@@ -175,19 +197,86 @@ namespace QueryMutilator.Core.SQL.Tokenization
                     }
                 }
 
-                tokens.Add(new SqlToken(
-                    sql,
-                    start,
-                    i - start,
-                    tokenType));
+                var token = this.CreateToken(start, i - start, tokenType, tokens);
+                tokens.Add(token);
             }
 
-            return tokens;
+            return this.Tokens = tokens;
         }
 
-        internal static void AddToken(List<SqlToken> tokens, string sql, int beginPosition, int length, SqlTokenType tokenType)
+        internal SqlToken CreateToken(int beginPosition, int length, SqlTokenType requestedTokenType, IList<SqlToken> tokens)
         {
-            tokens.Add(new(sql, beginPosition, length, tokenType));
+            var text = this.SqlText.Substring(beginPosition, length);
+            var foundTokenType = SqlTokenizer.DetermineTokenType(text);
+
+            switch (foundTokenType)
+            {
+                case SqlTokenType.Identifier:
+                    var previous = tokens.OfType<SqlKeywordToken>().LastOrDefault();
+                    var name = new SqlIdentifierToken(this.SqlText, beginPosition, length, previous);
+
+                    return name;
+
+                case SqlTokenType.Comment:
+                    return new SqlCommentToken(this.SqlText, beginPosition, length);
+
+                case SqlTokenType.KeyWord:
+                    return new SqlKeywordToken(this.SqlText, beginPosition, length);
+            }
+
+            return new(this.SqlText, beginPosition, length, requestedTokenType);
+        }
+
+        internal static SqlTokenType DetermineTokenType(string text)
+        {
+            if (Enum.TryParse<SqlKeyword>(text, true, out var keyword) && Enum.IsDefined(keyword))
+            {
+                return SqlTokenType.KeyWord;
+            }
+
+            if (SqlTokenizer.IsRegularIdentifier(text))
+            {
+                return SqlTokenType.Identifier;
+            }
+
+            return SqlTokenType.Text;
+        }
+
+        internal static bool IsRegularIdentifier(string text)
+        {
+            if (string.IsNullOrEmpty(text))
+            {
+                return false;
+            }
+
+            char first = text[0];
+
+            if (!char.IsLetter(first) && first != '_' && first != '@' && first != '#')
+            {
+                return false;
+            }
+
+            for (int i = 1; i < text.Length; i++)
+            {
+                char c = text[i];
+
+                if (!char.IsLetterOrDigit(c) &&
+                    c != '_' &&
+                    c != '@' &&
+                    c != '#' &&
+                    c != '$')
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        public void Clear()
+        {
+            this.SqlText = null;
+            this.Tokens = [];
         }
     }
 }

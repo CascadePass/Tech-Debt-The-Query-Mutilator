@@ -1,6 +1,4 @@
 ﻿using QueryMutilator.App.Infrastructure;
-using QueryMutilator.Core.SQL;
-using System.Windows.Input;
 
 namespace QueryMutilator.App
 {
@@ -10,6 +8,8 @@ namespace QueryMutilator.App
 
         private string query;
         private bool isBusy;
+        private StatusMessage statusMessage;
+        private TechDebtCommands commands;
 
         #endregion
 
@@ -17,10 +17,12 @@ namespace QueryMutilator.App
 
         public Workspace()
         {
-            this.query = "\r\n--Basic Test Query\r\n\r\nSelect\r\n\t*\r\nFrom\r\n\tsys.objects /* Internal MS View listing database objects */;\r\n";
+            this.Query = "\r\n--Basic Test Query\r\n\r\nSelect\r\n\t*\r\nFrom\r\n\tsys.objects /* Internal view listing database structural contents */;\r\n";
         }
 
         #endregion
+
+        #region Public Properties
 
         public string Query
         {
@@ -34,40 +36,14 @@ namespace QueryMutilator.App
             set => this.SetPropertyValue(ref this.isBusy, value, nameof(this.IsBusy));
         }
 
-        #region Commands
+        public StatusMessage Status
+        {
+            get => this.statusMessage;
+            set => this.SetPropertyValue(ref this.statusMessage, value, nameof(this.Status));
+        }
 
-        public ICommand RemoveWhitespaceCommand => new DelegateCommand(this.RemoveWhitespace);
-
-        public ICommand AddWhitespaceCommand => new DelegateCommand(this.AddWhitespace);
-
-        public ICommand RemoveCommentsCommand => new DelegateCommand(this.RemoveComments);
-
-        public ICommand AddCommentsCommand => new DelegateCommand(this.AddComments);
+        public TechDebtCommands Commands => this.commands ??= new(this);
 
         #endregion
-
-        public void RemoveWhitespace()
-        {
-            TSqlMutilator mutilator = new();
-            this.Query = mutilator.RemoveUnnecessaryWhitespace(this.Query);
-        }
-
-        public void AddWhitespace()
-        {
-            TSqlMutilator mutilator = new();
-            this.Query = mutilator.AddUnnecessaryWhitespace(this.Query);
-        }
-
-        public void RemoveComments()
-        {
-            TSqlMutilator mutilator = new();
-            this.Query = mutilator.RemoveComments(this.Query);
-        }
-
-        public void AddComments()
-        {
-            CommentMutilator mutilator = new(Core.ScriptingLanguage.TSQL);
-            this.Query = mutilator.AddComments(this.Query);
-        }
     }
 }

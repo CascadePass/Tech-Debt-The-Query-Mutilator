@@ -110,6 +110,8 @@ namespace QueryMutilator.Core.SQL.Tokenization
         /// </remarks>
         public string Text => this.SourceText.Substring(this.StartIndex, this.Length);
 
+        public virtual string Content => this.Text;
+
         /// <summary>
         /// Gets the lexical type assigned to the token.
         /// </summary>

@@ -4,7 +4,9 @@
     {
         None,
 
-        Instruction,
+        Text,
+
+        KeyWord,
 
         StringLiteral,
 
@@ -13,5 +15,9 @@
         Comment,
 
         Whitespace,
+
+        Punctuation,
+
+        Operator,
     }
 }

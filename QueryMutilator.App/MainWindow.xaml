@@ -11,43 +11,68 @@
     </Window.DataContext>
 
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="70*" />
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="30*" />
-        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
 
-        <TextBox Text="{Binding Query}" Style="{StaticResource SQL.TextBox}" />
+        <WrapPanel Orientation="Horizontal">
+            <Button Command="{Binding Commands.NewFileCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE160;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button Command="{Binding Commands.OpenFileCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE188;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button Command="{Binding Commands.SaveFileCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE105;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+        </WrapPanel>
+        
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="70*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="30*" />
+            </Grid.ColumnDefinitions>
 
-        <GridSplitter Grid.Column="1" VerticalAlignment="Stretch" Width="4" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" />
+            <TextBox Text="{Binding Query}" Style="{StaticResource SQL.TextBox}" />
 
-        <Border Grid.Column="2" Background="{DynamicResource ControlPanel.Background}">
-            <StackPanel>
-                <Button Command="{Binding RemoveWhitespaceCommand}">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="&#xE123;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
-                        <TextBlock Text="Remove Whitespace" FontSize="16" VerticalAlignment="Center" />
-                    </StackPanel>
-                </Button>
-                <Button Command="{Binding AddWhitespaceCommand}">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="&#xE18A;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
-                        <TextBlock Text="Add Whitespace" FontSize="16" VerticalAlignment="Center" />
-                    </StackPanel>
-                </Button>
-                <Button Command="{Binding RemoveCommentsCommand}">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="&#xE134;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
-                        <TextBlock Text="Remove Comments" FontSize="16" VerticalAlignment="Center" />
-                    </StackPanel>
-                </Button>
-                <Button Command="{Binding AddCommentsCommand}">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="&#xE15F;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
-                        <TextBlock Text="Add Comments" FontSize="16" VerticalAlignment="Center" />
-                    </StackPanel>
-                </Button>
-            </StackPanel>
-        </Border>
+            <GridSplitter Grid.Column="1" VerticalAlignment="Stretch" Width="4" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" />
+
+            <Border Grid.Column="2" Background="{DynamicResource ControlPanel.Background}">
+                <StackPanel>
+                    <Button Command="{Binding Commands.RemoveWhitespaceCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE123;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Remove Whitespace" FontSize="16" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding Commands.AddWhitespaceCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE18A;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Add Whitespace" FontSize="16" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding Commands.RemoveCommentsCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE134;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Remove Comments" FontSize="16" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding Commands.AddCommentsCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE15F;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
+                            <TextBlock Text="Add Comments" FontSize="16" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Grid>
     </Grid>
 </Window>

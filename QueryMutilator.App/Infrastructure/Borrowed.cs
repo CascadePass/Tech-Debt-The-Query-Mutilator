@@ -239,4 +239,60 @@ namespace QueryMutilator.App.Infrastructure
             this.OnPropertyChanged(nameof(this.HasErrors));
         }
     }
+
+    public enum KnownFont
+    {
+        SegoeMdl2Assets,
+
+        SegoeFluentAssets,
+
+        WingDings,
+
+        WebDings,
+    }
+
+    public class Glyph
+    {
+        #region Constructors
+
+        public Glyph() { }
+
+        public Glyph(string content)
+        {
+            this.Character = content;
+            this.FontFamily = Glyph.DefaultFontFamily;
+        }
+
+        public Glyph(string content, string fontFamily)
+        {
+            this.Character = content;
+            this.FontFamily = fontFamily;
+        }
+
+        public Glyph(string content, KnownFont fontFamily)
+        {
+            this.Character = content;
+            this.FontFamily = fontFamily switch
+            {
+                KnownFont.SegoeMdl2Assets => "Segoe MDL2 Assets",
+                KnownFont.SegoeFluentAssets => throw new System.NotImplementedException(),
+                KnownFont.WingDings => throw new System.NotImplementedException(),
+                KnownFont.WebDings => throw new System.NotImplementedException(),
+                _ => throw new System.NotImplementedException(),
+            };
+        }
+
+        static Glyph()
+        {
+            Glyph.DefaultFontFamily = "Segoe MDL2 Assets";
+        }
+
+        #endregion
+
+        public string Character { get; }
+
+        public string FontFamily { get; }
+
+        public static string DefaultFontFamily { get; set; }
+    }
 }

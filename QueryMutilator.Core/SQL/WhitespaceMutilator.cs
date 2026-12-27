@@ -8,6 +8,11 @@ namespace QueryMutilator.Core.SQL
     {
         #region Constructors
 
+        public WhitespaceMutilator() : base((int?)null, ScriptingLanguage.TSQL)
+        {
+            this.Reset();
+        }
+
         public WhitespaceMutilator(SyntheticTextGenerator textGenerator) : base(textGenerator, ScriptingLanguage.TSQL)
         {
             this.Reset();

@@ -270,7 +270,7 @@ namespace QueryMutilator.Core.Randomness
                 throw new ArgumentException("The collection must contain at least one item.", nameof(values));
             }
 
-            int index = this.GetNumber(0, values.Count - 1);
+            int index = this.GetNumber(0, values.Count);
 
             return values[index];
         }

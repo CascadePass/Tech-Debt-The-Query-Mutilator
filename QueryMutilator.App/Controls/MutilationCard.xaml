@@ -1,0 +1,91 @@
+﻿<UserControl x:Class="QueryMutilator.App.Controls.MutilationCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:app="clr-namespace:QueryMutilator.App"
+             xmlns:local="clr-namespace:QueryMutilator.App.Controls"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="MutilationCard.Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Border Style="{StaticResource MutilationCard.Border}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border Background="DarkGreen">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <ToggleButton
+                        x:Name="ExpandToggle"
+                        AutomationProperties.Name="{Binding Title}"
+                        Style="{StaticResource MutilationCard.ToggleButton}"
+                        IsChecked="{Binding IsExpanded,
+                            RelativeSource={RelativeSource AncestorType={x:Type local:MutilationCard}},
+                            Mode=TwoWay}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                    Text="{x:Static app:TechDebtGlyph.Collapsed}"
+                                    Style="{StaticResource MutilationCard.ToggleButton.Glyph}"
+                                    RenderTransformOrigin="0.5,0.5">
+
+                                <TextBlock.RenderTransform>
+                                    <RotateTransform Angle="0" />
+                                </TextBlock.RenderTransform>
+                            </TextBlock>
+
+                            <TextBlock Text="{Binding Glyph}" Style="{StaticResource MutilationCard.Glyph}" />
+                            <TextBlock Text="{Binding Title}" Style="{StaticResource MutilationCard.Title}" />
+                        </StackPanel>
+                    </ToggleButton>
+
+                    <Button
+                        Grid.Column="1"
+                        Content="Execute"
+                        Command="{Binding Command}"
+                        HorizontalAlignment="Right"
+                        AutomationProperties.Name="{Binding Title}" />
+                </Grid>
+            </Border>
+
+            <Grid
+                Grid.Row="1"
+                Visibility="{Binding IsExpanded,
+                    RelativeSource={RelativeSource AncestorType={x:Type local:MutilationCard}},
+                    Converter={StaticResource BoolToVisibility}}">
+                <StackPanel>
+                    <TextBlock Grid.Column="1" Text="{Binding Description}" Style="{StaticResource MutilationCard.Description}" />
+
+
+                    <Border Background="Goldenrod" CornerRadius="4" Padding="4,2" Visibility="{Binding RequiresSchemaKnowledge, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static app:TechDebtGlyph.DatabaseSchema}" Style="{StaticResource MutilationCard.Glyph}" FontSize="{DynamicResource Size.MutilationCard.Badge.Glyph}" />
+                            <TextBlock Text="Requires Schema Knowledge" FontSize="{DynamicResource Size.MutilationCard.Badge.Title}" />
+
+                            <Button Background="Transparent" BorderBrush="Transparent" BorderThickness="0">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static app:TechDebtGlyph.Snapshot}" Style="{StaticResource MutilationCard.Glyph}" FontSize="{DynamicResource Size.MutilationCard.Badge.Glyph}" />
+                                    <TextBlock Text="Fetch" FontSize="{DynamicResource Size.MutilationCard.Badge.Title}" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

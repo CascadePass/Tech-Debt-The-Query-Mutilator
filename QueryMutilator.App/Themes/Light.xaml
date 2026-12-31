@@ -6,8 +6,8 @@
     <SolidColorBrush x:Key="Splitter.Background.Pressed" Color="PaleVioletRed" />
 
     <LinearGradientBrush x:Key="SQL.TextBox.Background" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#FFEFE0" Offset="0.0"/>
-        <GradientStop Color="#FFEEDD" Offset="1.0"/>
+        <GradientStop Color="#FFFFEC" Offset="0.0"/>
+        <GradientStop Color="#FFFFFF" Offset="1.0"/>
     </LinearGradientBrush>
 
     <SolidColorBrush x:Key="SQL.TextBox.Foreground" Color="DarkBlue" />
@@ -20,4 +20,11 @@
 
     <SolidColorBrush x:Key="ControlPanel.Foreground" Color="Black" />
 
+    <LinearGradientBrush x:Key="MutilationCard.Background" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="Purple" Offset="0.0"/>
+        <GradientStop Color="Blue" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="MutilationCard.Foreground" Color="White" />
+    <SolidColorBrush x:Key="MutilationCard.Glyph.Foreground" Color="Red" />
 </ResourceDictionary>

@@ -1,4 +1,5 @@
-﻿using QueryMutilator.App.Infrastructure;
+﻿using Microsoft.Win32;
+using QueryMutilator.App.Infrastructure;
 using QueryMutilator.Core;
 using QueryMutilator.Core.SQL;
 using System;
@@ -20,6 +21,7 @@ namespace QueryMutilator.App
 
             this.NewFileCommand = new DelegateCommand(this.NewFileImplementation);
             this.OpenFileCommand = new DelegateCommand(this.OpenFileImplementation);
+            this.PromptAndOpenFileCommand = new DelegateCommand(this.PromptAndOpenFileImplementation);
             this.SaveFileCommand = new DelegateCommand(this.SaveFileImplementation);
             this.RemoveWhitespaceCommand = new DelegateCommand(this.RemoveWhitespace);
             this.AddWhitespaceCommand = new DelegateCommand(this.AddWhitespace);
@@ -38,6 +40,8 @@ namespace QueryMutilator.App
         public ICommand NewFileCommand { get; }
 
         public ICommand OpenFileCommand { get; }
+
+        public ICommand PromptAndOpenFileCommand { get; }
 
         public ICommand SaveFileCommand { get; }
 
@@ -58,6 +62,16 @@ namespace QueryMutilator.App
         public void NewFileImplementation()
         {
             this.Workspace.Query = string.Empty;
+        }
+
+        public void PromptAndOpenFileImplementation()
+        {
+            OpenFileDialog dialog = new();
+
+            if (dialog.ShowDialog() == true)
+            {
+                this.OpenFileImplementation(dialog.FileName);
+            }
         }
 
         public void OpenFileImplementation(object state)

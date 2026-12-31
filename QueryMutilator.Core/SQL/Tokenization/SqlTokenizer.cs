@@ -21,6 +21,8 @@ namespace QueryMutilator.Core.SQL.Tokenization
 
         public List<SqlToken> Tokens { get; private set; }
 
+        public SqlToken this[int index] => this.Tokens[index];
+
         public List<SqlToken> Tokenize(string sql)
         {
             ArgumentNullException.ThrowIfNull(sql);

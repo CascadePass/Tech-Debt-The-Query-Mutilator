@@ -12,4 +12,8 @@
     <ProjectReference Include="..\QueryMutilator.Core\QueryMutilator.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Templates\" />
+  </ItemGroup>
+
 </Project>

@@ -1,13 +1,19 @@
 ﻿using QueryMutilator.App.Infrastructure;
+using System.Diagnostics;
 
 namespace QueryMutilator.App
 {
+    [DebuggerDisplay("{Status}: {Message} ({Details})")]
     public class StatusMessage : Observable
     {
+        #region Private Fields
+
         private string message;
         private string details;
         private OperationStatus status;
         private Glyph glyph;
+
+        #endregion
 
         #region Constructors
 
@@ -38,6 +44,8 @@ namespace QueryMutilator.App
 
         #endregion
 
+        #region Properties
+
         public string Message
         {
             get => this.message;
@@ -61,5 +69,7 @@ namespace QueryMutilator.App
             get => this.glyph;
             set => this.SetPropertyValue(ref this.glyph, value, nameof(this.Glyph));
         }
+
+        #endregion
     }
 }

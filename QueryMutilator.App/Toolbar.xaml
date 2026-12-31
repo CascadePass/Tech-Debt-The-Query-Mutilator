@@ -1,0 +1,31 @@
+﻿<UserControl x:Class="QueryMutilator.App.Toolbar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:QueryMutilator.App"
+             mc:Ignorable="d">
+    <WrapPanel Orientation="Horizontal">
+        <Button Style="{StaticResource Toolbar.Button}" Command="{Binding Commands.NewFileCommand}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{x:Static local:TechDebtGlyph.NewFile}" Style="{DynamicResource Toolbar.Button.Glyph}" />
+            </StackPanel>
+        </Button>
+        <Button Style="{StaticResource Toolbar.Button}" Command="{Binding Commands.PromptAndOpenFileCommand}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{x:Static local:TechDebtGlyph.OpenFile}" Style="{DynamicResource Toolbar.Button.Glyph}" />
+            </StackPanel>
+        </Button>
+        <Button Style="{StaticResource Toolbar.Button}" Command="{Binding Commands.SaveFileCommand}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{x:Static local:TechDebtGlyph.SaveFile}" Style="{DynamicResource Toolbar.Button.Glyph}" />
+            </StackPanel>
+        </Button>
+        <Separator />
+        <Button Style="{StaticResource Toolbar.Button}" Command="{Binding Commands.SaveFileCommand}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{x:Static local:TechDebtGlyph.SaveFile}" Style="{DynamicResource Toolbar.Button.Glyph}" />
+            </StackPanel>
+        </Button>
+    </WrapPanel>
+</UserControl>

@@ -3,9 +3,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:QueryMutilator.App"
+        xmlns:local="clr-namespace:QueryMutilator.App" xmlns:controls="clr-namespace:QueryMutilator.App.Controls"
         mc:Ignorable="d"
-        Title="Tech Debt: The Query Mutilator" Height="450" Width="800">
+        Title="Tech Debt: The Query Mutilator"
+        Height="450" Width="800">
     <Window.DataContext>
         <local:Workspace />
     </Window.DataContext>
@@ -16,29 +17,13 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <WrapPanel Orientation="Horizontal">
-            <Button Command="{Binding Commands.NewFileCommand}">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="&#xE160;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
-                </StackPanel>
-            </Button>
-            <Button Command="{Binding Commands.OpenFileCommand}">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="&#xE188;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
-                </StackPanel>
-            </Button>
-            <Button Command="{Binding Commands.SaveFileCommand}">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="&#xE105;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
-                </StackPanel>
-            </Button>
-        </WrapPanel>
-        
+        <local:Toolbar />
+
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="70*" />
+                <ColumnDefinition Width="60*" />
                 <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="30*" />
+                <ColumnDefinition Width="40*" />
             </Grid.ColumnDefinitions>
 
             <TextBox Text="{Binding Query}" Style="{StaticResource SQL.TextBox}" />
@@ -46,32 +31,16 @@
             <GridSplitter Grid.Column="1" VerticalAlignment="Stretch" Width="4" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" />
 
             <Border Grid.Column="2" Background="{DynamicResource ControlPanel.Background}">
-                <StackPanel>
-                    <Button Command="{Binding Commands.RemoveWhitespaceCommand}">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="&#xE123;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
-                            <TextBlock Text="Remove Whitespace" FontSize="16" VerticalAlignment="Center" />
-                        </StackPanel>
-                    </Button>
-                    <Button Command="{Binding Commands.AddWhitespaceCommand}">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="&#xE18A;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
-                            <TextBlock Text="Add Whitespace" FontSize="16" VerticalAlignment="Center" />
-                        </StackPanel>
-                    </Button>
-                    <Button Command="{Binding Commands.RemoveCommentsCommand}">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="&#xE134;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
-                            <TextBlock Text="Remove Comments" FontSize="16" VerticalAlignment="Center" />
-                        </StackPanel>
-                    </Button>
-                    <Button Command="{Binding Commands.AddCommentsCommand}">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="&#xE15F;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center" />
-                            <TextBlock Text="Add Comments" FontSize="16" VerticalAlignment="Center" />
-                        </StackPanel>
-                    </Button>
-                </StackPanel>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl
+                        ItemsSource="{Binding Mutilations}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <controls:MutilationCard />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
             </Border>
         </Grid>
     </Grid>

@@ -106,30 +106,65 @@ namespace QueryMutilator.App.Tests
 
         #endregion
 
-        #region Commands (exist)
+        #region Status
 
+        /// <summary>
+        /// WPF encourages properties with backing fields, this test is
+        /// here to catch typos where a property operates on the wrong
+        /// member field.
+        /// </summary>
         [TestMethod]
-        public void RemoveWhitespaceCommand_IsNotNull()
+        public void Status_BackedCorrectly()
         {
             Workspace instance = new();
-            Assert.IsNotNull(instance.RemoveWhitespaceCommand);
+
+            var message = new StatusMessage(OperationStatus.Success, "Message");
+            instance.Status = message;
+            Assert.AreSame(message, instance.Status);
+
+            instance.Status = null;
+            Assert.IsNull(instance.Status);
         }
 
         [TestMethod]
-        public void AddWhitespaceCommand_IsNotNull()
+        public void Status_WhenChanged_RaisesPropertyChanged()
         {
             Workspace instance = new();
-            Assert.IsNotNull(instance.AddWhitespaceCommand);
-        }
 
-        [TestMethod]
-        public void RemoveCommentsCommand_IsNotNull()
-        {
-            Workspace instance = new();
-            Assert.IsNotNull(instance.RemoveCommentsCommand);
+            string changedProperty = null;
+
+            instance.PropertyChanged += (sender, args) =>
+            {
+                changedProperty = args.PropertyName;
+            };
+
+            instance.Status = new StatusMessage(OperationStatus.Success, "Message");
+
+            Assert.AreEqual(nameof(Workspace.Status), changedProperty);
         }
 
         #endregion
+
+        [TestMethod]
+        public void Commands_IsNotNull()
+        {
+            Workspace instance = new();
+            Assert.IsNotNull(instance.Commands);
+        }
+
+        [TestMethod]
+        public void Mutilations_IsNotNull()
+        {
+            Workspace instance = new();
+            Assert.IsNotNull(instance.Mutilations);
+        }
+
+        [TestMethod]
+        public void Mutilations_IsNotEmpty()
+        {
+            Workspace instance = new();
+            Assert.IsNotEmpty(instance.Mutilations);
+        }
     }
 
     [TestClass]

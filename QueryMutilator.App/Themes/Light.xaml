@@ -1,9 +1,9 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <SolidColorBrush x:Key="Splitter.Background" Color="LightBlue" />
-    <SolidColorBrush x:Key="Splitter.Background.MouseOver" Color="Purple" />
-    <SolidColorBrush x:Key="Splitter.Background.Pressed" Color="PaleVioletRed" />
+    <SolidColorBrush x:Key="Splitter.Background" Color="LightGray" />
+    <SolidColorBrush x:Key="Splitter.Background.MouseOver" Color="WhiteSmoke" />
+    <SolidColorBrush x:Key="Splitter.Background.Pressed" Color="White" />
 
     <LinearGradientBrush x:Key="SQL.TextBox.Background" StartPoint="0,0" EndPoint="1,1">
         <GradientStop Color="#FFFFEC" Offset="0.0"/>
@@ -26,5 +26,10 @@
     </LinearGradientBrush>
 
     <SolidColorBrush x:Key="MutilationCard.Foreground" Color="White" />
-    <SolidColorBrush x:Key="MutilationCard.Glyph.Foreground" Color="Red" />
+    <SolidColorBrush x:Key="MutilationCard.ToggleGlyph.Foreground" Color="Red" />
+    <SolidColorBrush x:Key="MutilationCard.ToggleGlyph.Hover.Foreground" Color="Orange" />
+    <SolidColorBrush x:Key="MutilationCard.ToggleGlyph.Pressed.Foreground" Color="Yellow" />
+    <SolidColorBrush x:Key="MutilationCard.Title.Foreground" Color="DarkSlateGray" />
+    <SolidColorBrush x:Key="MutilationCard.Title.Hover.Foreground" Color="Black" />
+    <SolidColorBrush x:Key="MutilationCard.Title.Pressed.Foreground" Color="Blue" />
 </ResourceDictionary>

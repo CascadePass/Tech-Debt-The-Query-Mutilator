@@ -16,14 +16,16 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
+
     <Border Style="{StaticResource MutilationCard.Border}">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <Border Background="DarkGreen">
+            <Border
+                Style="{StaticResource MutilationCard.Header.Border}">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
@@ -39,53 +41,77 @@
                             Mode=TwoWay}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock
-                                    Text="{x:Static app:TechDebtGlyph.Collapsed}"
-                                    Style="{StaticResource MutilationCard.ToggleButton.Glyph}"
-                                    RenderTransformOrigin="0.5,0.5">
+                                Text="{x:Static app:TechDebtGlyph.Expander}"
+                                Style="{StaticResource MutilationCard.ToggleButton.Glyph}"
+                                RenderTransformOrigin="0.5,0.5">
 
                                 <TextBlock.RenderTransform>
-                                    <RotateTransform Angle="0" />
+                                    <TransformGroup>
+                                        <ScaleTransform ScaleX="1" ScaleY="1" />
+                                        <RotateTransform Angle="0" />
+                                    </TransformGroup>
                                 </TextBlock.RenderTransform>
                             </TextBlock>
 
-                            <TextBlock Text="{Binding Glyph}" Style="{StaticResource MutilationCard.Glyph}" />
-                            <TextBlock Text="{Binding Title}" Style="{StaticResource MutilationCard.Title}" />
+                            <TextBlock Text="{Binding Glyph}" Style="{StaticResource MutilationCard.Glyph}">
+                                <TextBlock.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform ScaleX="1" ScaleY="1" />
+                                    </TransformGroup>
+                                </TextBlock.RenderTransform>
+                            </TextBlock>
+
+                            <TextBlock Text="{Binding Title}" Style="{StaticResource MutilationCard.Title}">
+                                <TextBlock.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform ScaleX="1" ScaleY="1" />
+                                    </TransformGroup>
+                                </TextBlock.RenderTransform>
+                            </TextBlock>
                         </StackPanel>
                     </ToggleButton>
 
                     <Button
                         Grid.Column="1"
-                        Content="Execute"
                         Command="{Binding Command}"
                         HorizontalAlignment="Right"
-                        AutomationProperties.Name="{Binding Title}" />
+                        AutomationProperties.Name="{Binding Title}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Execute" />
+                            <TextBlock Text="!" Foreground="Red" FontWeight="Black" Margin="4,0,0,0" />
+                        </StackPanel>
+                    </Button>
                 </Grid>
             </Border>
 
-            <Grid
+            <Border
+                x:Name="ExpandableContent"
                 Grid.Row="1"
-                Visibility="{Binding IsExpanded,
-                    RelativeSource={RelativeSource AncestorType={x:Type local:MutilationCard}},
-                    Converter={StaticResource BoolToVisibility}}">
+                CornerRadius="{StaticResource MutilationCard.Content.CornerRadius}"
+                Background="{Binding ContentBackground,
+                    RelativeSource={RelativeSource AncestorType={x:Type local:MutilationCard}}}"
+                Visibility="Collapsed"
+                ClipToBounds="True"
+                Padding="8,4"
+                >
                 <StackPanel>
                     <TextBlock Grid.Column="1" Text="{Binding Description}" Style="{StaticResource MutilationCard.Description}" />
 
-
                     <Border Background="Goldenrod" CornerRadius="4" Padding="4,2" Visibility="{Binding RequiresSchemaKnowledge, Converter={StaticResource BoolToVisibility}}">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{x:Static app:TechDebtGlyph.DatabaseSchema}" Style="{StaticResource MutilationCard.Glyph}" FontSize="{DynamicResource Size.MutilationCard.Badge.Glyph}" />
+                            <TextBlock Text="{x:Static app:TechDebtGlyph.DatabaseSchema}" Style="{StaticResource Glyph}" FontSize="{DynamicResource Size.MutilationCard.Badge.Glyph}" />
                             <TextBlock Text="Requires Schema Knowledge" FontSize="{DynamicResource Size.MutilationCard.Badge.Title}" />
 
                             <Button Background="Transparent" BorderBrush="Transparent" BorderThickness="0">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{x:Static app:TechDebtGlyph.Snapshot}" Style="{StaticResource MutilationCard.Glyph}" FontSize="{DynamicResource Size.MutilationCard.Badge.Glyph}" />
+                                    <TextBlock Text="{x:Static app:TechDebtGlyph.Snapshot}" Style="{StaticResource Glyph}" FontSize="{DynamicResource Size.MutilationCard.Badge.Glyph}" />
                                     <TextBlock Text="Fetch" FontSize="{DynamicResource Size.MutilationCard.Badge.Title}" />
                                 </StackPanel>
                             </Button>
                         </StackPanel>
                     </Border>
                 </StackPanel>
-            </Grid>
+            </Border>
         </Grid>
     </Border>
 </UserControl>
